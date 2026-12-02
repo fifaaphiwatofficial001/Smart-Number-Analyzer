@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Number Analyzer</title>
+<style>
+:root{--bg:#0e1626;--panel:#16213a;--panel2:#1c2a49;--line:#2a3a5e;--text:#e6ecf8;--mute:#8c9bba;--green:#34d399;--red:#f87171;--orange:#fb923c;--blue:#7aa2f7}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Leelawadee UI","Noto Sans Thai","Lao UI","Noto Sans Lao",DokChampa,sans-serif}
+header{padding:20px 24px 4px;max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mute)}
+main{max-width:1280px;margin:auto;padding:16px 24px 48px;display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}header{padding:16px 12px 0}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+textarea{width:100%;height:340px;resize:vertical;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace}
+textarea:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 14px;font:inherit;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--blue)}
+.go{background:var(--green);color:#052e1f;border-color:var(--green);font-weight:600}
+.red{background:var(--red);color:#3b0a0a;border-color:var(--red);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:13px}
+.s-g{border-left-color:var(--green)}.s-r{border-left-color:var(--red)}.s-o{border-left-color:var(--orange)}.s-b{border-left-color:var(--blue)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button[aria-selected=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input[type=search]{flex:1;min-width:160px;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:460px;overflow:auto}
+.chip{padding:5px 0;text-align:center;border-radius:6px;font:14px ui-monospace,Consolas,monospace;border:1px solid}
+.c-r{color:var(--red);border-color:#5b2630;background:#2a1620}
+.c-o{color:var(--orange);border-color:#5c3a22;background:#2b2018}
+.c-g{color:var(--green);border-color:#1f5a46;background:#122a27}
+.tw{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--panel2);cursor:pointer}
+td.n{text-align:right}th.n{text-align:right}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px}
+.t-r{background:#2a1620;color:var(--red)}.t-o{background:#2b2018;color:var(--orange)}.t-g{background:#122a27;color:var(--green)}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--green);color:#052e1f;padding:8px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 data-i="title"></h1><p data-i="sub"></p></div>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="th">ไทย</option><option value="lo">ລາວ</option><option value="vi">Tiếng Việt</option></select>
+</header>
+<main>
+  <section class="card" aria-label="Input">
+    <label for="inp" style="font-weight:600" data-i="paste"></label>
+    <textarea id="inp" spellcheck="false" placeholder="695=229/29/26/26/5&#10;570-530=10&#10;095-50฿บน&#10;501.541.581.510.550.590"></textarea>
+    <div class="row">
+      <button class="go" id="analyze" data-i="analyze"></button>
+      <button id="clear" data-i="clear"></button>
+      <label class="btn"><span data-i="upload"></span><input id="file" type="file" accept=".txt,.csv,text/plain,text/csv" hidden></label>
+    </div>
+    <p class="note" data-i="note"></p>
+  </section>
+
+  <section aria-label="Results">
+    <div class="tabs" id="digits" aria-label="Digit length"><button data-len="1" data-i="d1"></button><button data-len="2" data-i="d2"></button><button data-len="3" data-i="d3"></button></div>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="bar">
+        <input type="search" id="q" data-ph="search" data-al="search">
+        <span id="count" class="note" style="margin:0"></span>
+      </div>
+      <div id="view"></div>
+      <div class="row">
+        <button class="red" id="cpMissing" data-i="cpMissing"></button>
+        <button id="cpAll" data-i="cpAll"></button>
+        <button id="dlXlsx" data-i="dlXlsx"></button>
+        <button id="dlCsv" data-i="dlCsv"></button>
+        <button id="dlTxt" data-i="dlTxt"></button>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+//CORE-START
+// Every run of ASCII digits is one number. Everything else is a separator.
+function extract(text){ return text.match(/[0-9]+/g) || []; }
+
+function analyze(text,len){
+  len = len || 3;
+  const size = Math.pow(10,len);
+  const entries = extract(text);
+  const freq = new Array(size).fill(0);
+  const other = new Map(); // numbers whose digit count differs from len
+  let inLen = 0;
+  for (const e of entries){
+    if (e.length === len){ freq[+e]++; inLen++; }
+    else other.set(e, (other.get(e) || 0) + 1);
+  }
+  const pad = i => String(i).padStart(len, "0");
+  const missing = [], dups = [], singles = [];
+  for (let i = 0; i < size; i++){
+    if (freq[i] === 0) missing.push(pad(i));
+    else if (freq[i] === 1) singles.push(pad(i));
+    else dups.push([pad(i), freq[i]]);
+  }
+  return {len, size, entries:entries.length, inLen, unique:size-missing.length, freq, missing, dups, singles, other, pad};
+}
+//CORE-END
+
+const $ = id => document.getElementById(id);
+
+/* ---------- Languages ---------- */
+const L = {
+en:{title:"Smart Number Analyzer",sub:"Paste any messy list. Find every 1, 2 or 3-digit number that never appears.",paste:"Paste numbers or text",analyze:"Analyze",clear:"Clear",upload:"Upload TXT / CSV",note:"Results update as you type or paste. Everything runs in your browser; nothing is uploaded or stored.",d1:"1-digit (0–9)",d2:"2-digit (00–99)",d3:"3-digit (000–999)",search:"Search numbers",cpMissing:"Copy Missing Numbers",cpAll:"Copy All Results",dlXlsx:"Export Excel (.xlsx)",dlCsv:"Export CSV",dlTxt:"Download missing (.txt)",
+total:"Total entries",lenEntries:"{n}-digit entries",uniq:"Unique of {s}",dups:"Duplicates",once:"Appear once",missing:"Missing",
+tab_missing:"Missing",tab_dups:"Duplicates",tab_singles:"Single",tab_freq:"Frequency table",tab_other:"Other lengths",shown:"{n} shown",none:"Nothing to show.",noDups:"No duplicates.",
+hNum:"Number",hCount:"Count",hStatus:"Status",stMissing:"Missing",stSingle:"Single",stDuplicate:"Duplicate",notLen:"Not {n}-digit",
+cMissing:"Missing numbers copied",cAll:"All results copied",cFail:"Copy failed"},
+th:{title:"ตัววิเคราะห์เลขอัจฉริยะ",sub:"วางรายการที่ยุ่งเหยิงได้เลย แล้วค้นหาเลข 1, 2 หรือ 3 หลักที่ไม่เคยปรากฏ",paste:"วางตัวเลขหรือข้อความ",analyze:"วิเคราะห์",clear:"ล้าง",upload:"อัปโหลด TXT / CSV",note:"ผลลัพธ์อัปเดตทันทีเมื่อพิมพ์หรือวาง ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลดหรือจัดเก็บข้อมูล",d1:"1 หลัก (0–9)",d2:"2 หลัก (00–99)",d3:"3 หลัก (000–999)",search:"ค้นหาตัวเลข",cpMissing:"คัดลอกเลขที่ขาด",cpAll:"คัดลอกผลทั้งหมด",dlXlsx:"ส่งออก Excel (.xlsx)",dlCsv:"ส่งออก CSV",dlTxt:"ดาวน์โหลดเลขที่ขาด (.txt)",
+total:"รายการทั้งหมด",lenEntries:"รายการ {n} หลัก",uniq:"ไม่ซ้ำจาก {s}",dups:"เลขซ้ำ",once:"ปรากฏครั้งเดียว",missing:"เลขที่ขาด",
+tab_missing:"เลขที่ขาด",tab_dups:"เลขซ้ำ",tab_singles:"ปรากฏครั้งเดียว",tab_freq:"ตารางความถี่",tab_other:"จำนวนหลักอื่น",shown:"แสดง {n} รายการ",none:"ไม่มีข้อมูลที่จะแสดง",noDups:"ไม่มีเลขซ้ำ",
+hNum:"เลข",hCount:"จำนวน",hStatus:"สถานะ",stMissing:"ขาด",stSingle:"ครั้งเดียว",stDuplicate:"ซ้ำ",notLen:"ไม่ใช่ {n} หลัก",
+cMissing:"คัดลอกเลขที่ขาดแล้ว",cAll:"คัดลอกผลทั้งหมดแล้ว",cFail:"คัดลอกไม่สำเร็จ"},
+lo:{title:"ເຄື່ອງວິເຄາະເລກອັດສະລິຍະ",sub:"ວາງລາຍການທີ່ສັບສົນໄດ້ເລີຍ ແລ້ວຫາເລກ 1, 2 ຫຼື 3 ຫຼັກທີ່ບໍ່ເຄີຍປາກົດ",paste:"ວາງເລກ ຫຼື ຂໍ້ຄວາມ",analyze:"ວິເຄາະ",clear:"ລຶບ",upload:"ອັບໂຫຼດ TXT / CSV",note:"ຜົນລັບອັບເດດທັນທີເມື່ອພິມ ຫຼື ວາງ. ທຸກຢ່າງເຮັດວຽກໃນເບຣາເຊີຂອງທ່ານ, ບໍ່ມີການອັບໂຫຼດ ຫຼື ເກັບຂໍ້ມູນ.",d1:"1 ຫຼັກ (0–9)",d2:"2 ຫຼັກ (00–99)",d3:"3 ຫຼັກ (000–999)",search:"ຄົ້ນຫາເລກ",cpMissing:"ສຳເນົາເລກທີ່ຂາດ",cpAll:"ສຳເນົາຜົນທັງໝົດ",dlXlsx:"ສົ່ງອອກ Excel (.xlsx)",dlCsv:"ສົ່ງອອກ CSV",dlTxt:"ດາວໂຫຼດເລກທີ່ຂາດ (.txt)",
+total:"ລາຍການທັງໝົດ",lenEntries:"ລາຍການ {n} ຫຼັກ",uniq:"ບໍ່ຊ້ຳຈາກ {s}",dups:"ເລກຊ້ຳ",once:"ປາກົດຄັ້ງດຽວ",missing:"ເລກທີ່ຂາດ",
+tab_missing:"ເລກທີ່ຂາດ",tab_dups:"ເລກຊ້ຳ",tab_singles:"ປາກົດຄັ້ງດຽວ",tab_freq:"ຕາຕະລາງຄວາມຖີ່",tab_other:"ຈຳນວນຫຼັກອື່ນ",shown:"ສະແດງ {n} ລາຍການ",none:"ບໍ່ມີຂໍ້ມູນສະແດງ",noDups:"ບໍ່ມີເລກຊ້ຳ",
+hNum:"ເລກ",hCount:"ຈຳນວນ",hStatus:"ສະຖານະ",stMissing:"ຂາດ",stSingle:"ຄັ້ງດຽວ",stDuplicate:"ຊ້ຳ",notLen:"ບໍ່ແມ່ນ {n} ຫຼັກ",
+cMissing:"ສຳເນົາເລກທີ່ຂາດແລ້ວ",cAll:"ສຳເນົາຜົນທັງໝົດແລ້ວ",cFail:"ສຳເນົາບໍ່ສຳເລັດ"},
+vi:{title:"Trình phân tích số thông minh",sub:"Dán danh sách lộn xộn bất kỳ. Tìm mọi số 1, 2 hoặc 3 chữ số chưa từng xuất hiện.",paste:"Dán số hoặc văn bản",analyze:"Phân tích",clear:"Xóa",upload:"Tải lên TXT / CSV",note:"Kết quả cập nhật khi bạn gõ hoặc dán. Mọi thứ chạy trong trình duyệt của bạn; không có gì được tải lên hay lưu trữ.",d1:"1 chữ số (0–9)",d2:"2 chữ số (00–99)",d3:"3 chữ số (000–999)",search:"Tìm số",cpMissing:"Sao chép số còn thiếu",cpAll:"Sao chép tất cả kết quả",dlXlsx:"Xuất Excel (.xlsx)",dlCsv:"Xuất CSV",dlTxt:"Tải số còn thiếu (.txt)",
+total:"Tổng số mục",lenEntries:"Số mục {n} chữ số",uniq:"Duy nhất / {s}",dups:"Trùng lặp",once:"Xuất hiện 1 lần",missing:"Còn thiếu",
+tab_missing:"Còn thiếu",tab_dups:"Trùng lặp",tab_singles:"Xuất hiện 1 lần",tab_freq:"Bảng tần suất",tab_other:"Độ dài khác",shown:"Hiển thị {n}",none:"Không có gì để hiển thị.",noDups:"Không có số trùng.",
+hNum:"Số",hCount:"Số lần",hStatus:"Trạng thái",stMissing:"Thiếu",stSingle:"Một lần",stDuplicate:"Trùng",notLen:"Không phải {n} chữ số",
+cMissing:"Đã sao chép số còn thiếu",cAll:"Đã sao chép tất cả kết quả",cFail:"Sao chép thất bại"}
+};
+let lang = "en";
+try{ lang = localStorage.getItem("lang") || ""; }catch(e){}
+if (!L[lang]){ const n=(navigator.language||"en").slice(0,2); lang = L[n] ? n : "en"; }
+const t = (k,v) => { let x = (L[lang][k] ?? L.en[k] ?? k); if (v) for (const a in v) x = x.replace("{"+a+"}", v[a]); return x; };
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+  document.querySelectorAll("[data-al]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.al)));
+  $("lang").value = lang;
+}
+const TABS = ["missing","dups","singles","freq","other"];
+let LEN = 3, R = analyze("",3), tab = "missing", sortKey = "n", sortDir = 1, timer;
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1600);}
+function copy(text,msg){
+  const done=()=>toast(msg);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done,()=>fallback());
+  else fallback();
+  function fallback(){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){toast(t("cFail"));}a.remove();}
+}
+function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+
+function run(){
+  R = analyze($("inp").value, LEN);
+  document.querySelectorAll("#digits button").forEach(b=>b.setAttribute("aria-selected", +b.dataset.len===LEN));
+  $("stats").innerHTML = [
+    ["s-g",R.entries,t("total")],
+    ["s-b",R.inLen,t("lenEntries",{n:LEN})],
+    ["s-g",R.unique,t("uniq",{s:R.size.toLocaleString()})],
+    ["s-o",R.dups.length,t("dups")],
+    ["s-b",R.singles.length,t("once")],
+    ["s-r",R.missing.length,t("missing")]
+  ].map(s=>`<div class="stat ${s[0]}"><b>${s[1].toLocaleString()}</b><span>${s[2]}</span></div>`).join("");
+  render();
+}
+
+function status(c){return c===0?['Missing','t-r']:c===1?['Single','t-g']:['Duplicate','t-o'];}
+
+function render(){
+  $("tabs").innerHTML = TABS.map(k=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}">${t("tab_"+k)}</button>`).join("");
+  const q = $("q").value.trim();
+  const f = s => !q || s.includes(q);
+  let html = "", n = 0;
+  if (tab==="missing"||tab==="singles"){
+    const list = (tab==="missing"?R.missing:R.singles).filter(f); n = list.length;
+    const cls = tab==="missing"?"c-r":"c-g";
+    html = n ? `<div class="chips">${list.map(x=>`<span class="chip ${cls}">${x}</span>`).join("")}</div>` : `<div class="empty">${t("none")}</div>`;
+  } else if (tab==="dups"){
+    const list = R.dups.filter(d=>f(d[0])); n = list.length;
+    html = n ? `<div class="chips">${list.map(d=>`<span class="chip c-o" title="${d[1]} times">${d[0]}×${d[1]}</span>`).join("")}</div>` : `<div class="empty">${t("noDups")}</div>`;
+  } else {
+    let rows;
+    if (tab==="freq") rows = R.freq.map((c,i)=>[R.pad(i),c]); else rows = [...R.other.entries()];
+    rows = rows.filter(r=>f(r[0]));
+    rows.sort((a,b)=> sortKey==="n" ? a[0].localeCompare(b[0],"en",{numeric:true})*sortDir : (a[1]-b[1])*sortDir || a[0].localeCompare(b[0]));
+    n = rows.length;
+    html = n ? `<div class="tw"><table><thead><tr><th data-s="n">${t("hNum")}</th><th data-s="c" class="n">${t("hCount")}</th><th>${t("hStatus")}</th></tr></thead><tbody>${rows.map(r=>{const s=tab==="freq"?status(r[1]):["","t-b"];const lab=tab==="freq"?t("st"+s[0]):t("notLen",{n:LEN});return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td><span class="tag ${s[1]}">${lab}</span></td></tr>`}).join("")}</tbody></table></div>` : `<div class="empty">${t("none")}</div>`;
+  }
+  $("view").innerHTML = html;
+  $("count").textContent = t("shown",{n:n.toLocaleString()});
+}
+
+const missingText = () => R.missing.join("\n");
+function allText(){
+  const L = ["SUMMARY",
+    "Total entries: "+R.entries, LEN+"-digit entries: "+R.inLen, "Unique "+LEN+"-digit numbers: "+R.unique,
+    "Duplicates: "+R.dups.length, "Appear once: "+R.singles.length, "Missing: "+R.missing.length,
+    "", "MISSING NUMBERS", missingText(),
+    "", "DUPLICATE NUMBERS (number, count)", ...R.dups.map(d=>d[0]+"\t"+d[1]),
+    "", "SINGLE OCCURRENCE", R.singles.join("\n")];
+  return L.join("\n");
+}
+function csvText(){
+  return "Number,Count,Status\n"+R.freq.map((c,i)=>R.pad(i)+","+c+","+status(c)[0]).join("\n");
+}
+
+/* ---------- Minimal .xlsx writer (ZIP, stored, no libraries) ---------- */
+const CRC = (()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc32 = b => {let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+function zip(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const u16 = v => [v&255,v>>8&255], u32 = v => [v&255,v>>8&255,v>>16&255,v>>>24&255];
+  for (const [name,str] of files){
+    const nb = enc.encode(name), d = enc.encode(str), c = crc32(d);
+    const lh = new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),0,0]);
+    parts.push(lh,nb,d);
+    central.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),nb);
+    off += lh.length + nb.length + d.length;
+  }
+  const csize = central.reduce((a,b)=>a+b.length,0);
+  const end = new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(csize),...u32(off),0,0]);
+  return new Blob([...parts,...central,end],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function sheetXml(rows){
+  const col = i => String.fromCharCode(65+i);
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="3" width="22" customWidth="1"/></cols><sheetData>'+
+    rows.map((r,y)=>`<row r="${y+1}">`+r.map((v,x)=>typeof v==="number"?`<c r="${col(x)}${y+1}"><v>${v}</v></c>`:`<c r="${col(x)}${y+1}" t="inlineStr"><is><t>${esc(v)}</t></is></c>`).join("")+"</row>").join("")+"</sheetData></worksheet>";
+}
+function xlsx(){
+  const sheets = [
+    ["Summary",[["Metric","Value"],["Total extracted entries",R.entries],[LEN+"-digit entries",R.inLen],["Unique "+LEN+"-digit numbers",R.unique],["Duplicate numbers",R.dups.length],["Numbers appearing once",R.singles.length],["Missing numbers",R.missing.length],[],["Missing by length (all)"],...[1,2,3].map(l=>{const x=analyze($("inp").value,l);return [l+"-digit: entries / missing",x.inLen+" / "+x.missing.length];})]],
+    ["Missing Numbers",[["Number"],...R.missing.map(x=>[x])]],
+    ["Duplicate Numbers",[["Number","Count"],...R.dups]],
+    ["All Number Frequencies",[["Number","Count","Status"],...R.freq.map((c,i)=>[R.pad(i),c,status(c)[0]])]]
+  ];
+  const ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const files = [
+    ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")+"</Types>"],
+    ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8"?><workbook ${ns} xmlns:r="${rel}"><sheets>`+sheets.map((s,i)=>`<sheet name="${s[0]}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")+"</sheets></workbook>"],
+    ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${rel}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")+"</Relationships>"],
+    ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s[1])])
+  ];
+  return zip(files);
+}
+
+/* ---------- Events ---------- */
+$("inp").addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(run,250);});
+$("analyze").onclick = run;
+$("clear").onclick = ()=>{$("inp").value="";$("q").value="";run();};
+$("q").addEventListener("input",render);
+$("lang").onchange = e=>{lang=e.target.value;try{localStorage.setItem("lang",lang);}catch(x){}applyLang();run();};
+$("digits").onclick = e=>{const l=+e.target.dataset.len;if(l){LEN=l;run();}};
+$("tabs").onclick = e=>{const k=e.target.dataset.k;if(k){tab=k;render();}};
+$("view").onclick = e=>{const th=e.target.closest("th[data-s]");if(th){const k=th.dataset.s;sortDir=k===sortKey?-sortDir:1;sortKey=k;render();}};
+$("cpMissing").onclick = ()=>copy(missingText(),t("cMissing"));
+$("cpAll").onclick = ()=>copy(allText(),t("cAll"));
+$("dlXlsx").onclick = ()=>download("number-analysis-"+LEN+"digit.xlsx",xlsx());
+$("dlCsv").onclick = ()=>download("number-analysis-"+LEN+"digit.csv",new Blob(["\ufeff"+csvText()],{type:"text/csv"}));
+$("dlTxt").onclick = ()=>download("missing-numbers-"+LEN+"digit.txt",new Blob([missingText()+"\n"],{type:"text/plain"}));
+$("file").onchange = e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("inp").value=r.result;run();};r.readAsText(f);e.target.value="";};
+applyLang();
+run();
+</script>
+</body>
+</html>
