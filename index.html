@@ -1,104 +1,282 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>LuckyRoll – Random Number Draw</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Number Analyzer</title>
 <style>
-:root{--bg:#0b1024;--bg2:#1a0f3a;--card:rgba(255,255,255,.06);--bd:rgba(255,255,255,.14);--tx:#eef1ff;--mu:#a5afd6;--gold:#ffd54a;--neon:#4cc9ff;--red:#ff4d6d;--cell:rgba(10,14,40,.7);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1fb;--bg2:#e4dcfb;--card:rgba(255,255,255,.75);--bd:rgba(40,40,100,.18);--tx:#141a38;--mu:#4c5580;--gold:#b87a00;--neon:#0a6fb0;--cell:rgba(255,255,255,.9);color-scheme:light}}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{background:radial-gradient(ellipse at 20% 0,var(--bg2),var(--bg) 60%) fixed;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(circle at 70% 30%,rgba(76,201,255,.18),transparent 40%),radial-gradient(circle at 20% 80%,rgba(255,77,109,.14),transparent 40%);animation:orb 16s ease-in-out infinite alternate;z-index:-1;pointer-events:none}
-@keyframes orb{to{transform:translate(4%,-3%) scale(1.1)}}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1040px;margin:0 auto;position:relative}
-.logo{font-weight:900;letter-spacing:.04em;color:var(--gold);text-decoration:none;font-size:1.25rem;text-shadow:0 0 14px rgba(255,213,74,.5)}
-nav{display:flex;gap:4px}nav a{color:var(--mu);text-decoration:none;padding:8px 12px;border-radius:99px;font-weight:600}nav a:hover,nav a.on{color:var(--tx);background:var(--card)}
-#mb{display:none;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:1.1rem;min-height:44px}
-@media(max-width:760px){#mb{display:block}nav{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:8px;z-index:5}nav.open{display:flex}nav a{padding:12px}}
-main{max-width:1040px;margin:0 auto;padding:0 20px 40px}h1{font-size:clamp(2rem,7vw,3.8rem);margin:.4em 0 .2em;text-align:center;letter-spacing:.02em;background:linear-gradient(90deg,var(--gold),#ff9a3c,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}h2{margin:.2em 0 .6em}
-.sub{text-align:center;color:var(--mu);margin:0 0 24px}.card{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:22px;backdrop-filter:blur(12px)}
-.gen{position:relative;box-shadow:0 0 40px rgba(76,201,255,.15)}.gen::after{content:"";position:absolute;inset:-2px;border-radius:26px;padding:2px;background:linear-gradient(120deg,var(--neon),var(--gold),var(--red),var(--neon));background-size:300% 100%;animation:bd 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-@keyframes bd{to{background-position:300% 0}}
-.ctl{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;align-items:center;margin-bottom:14px}.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}.grp>span{color:var(--mu);font-size:.85rem;font-weight:700;text-transform:uppercase;margin-right:2px}
-.chip{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:700 1rem inherit;font-family:inherit;cursor:pointer}.chip[aria-pressed=true]{background:var(--neon);color:#04122a;border-color:var(--neon)}
-input[type=number],input[type=text],select{background:var(--cell);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit;min-height:44px;width:100%;max-width:100%}.grp input[type=number]{width:72px}
-#lab{text-align:center;color:var(--gold);font-weight:800;letter-spacing:.3em;min-height:1.6em;text-shadow:0 0 12px rgba(255,213,74,.6)}
-#out{--fs:60px;display:flex;flex-direction:column;gap:10px;align-items:center;margin:8px 0 18px}.row{display:flex;align-items:center;gap:10px;max-width:100%}.rl{color:var(--mu);font-weight:700;min-width:2.2em;text-align:right}
-.res{display:inline-flex;gap:.08em;font-size:var(--fs);font-weight:800;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace}
-.dg{width:.78em;text-align:center;line-height:1.3;border-radius:.16em;background:var(--cell);border:1px solid var(--bd);color:var(--neon);text-shadow:0 0 .4em var(--neon);will-change:transform}.dg.roll{opacity:.9}.dg.stop{color:var(--gold);text-shadow:0 0 .45em var(--gold);animation:pop .4s ease}.res.fin .dg{box-shadow:0 0 16px rgba(255,213,74,.35)}
-@keyframes pop{0%{transform:scale(1.25)}100%{transform:none}}
-.big{display:block;margin:0 auto;border:0;border-radius:99px;padding:16px 44px;font:900 1.2rem inherit;font-family:inherit;letter-spacing:.1em;color:#2a1600;background:linear-gradient(180deg,#ffe27a,#ffb300);box-shadow:0 0 24px rgba(255,179,0,.5);cursor:pointer;transition:transform .15s}.big:hover{transform:scale(1.04)}.big:disabled{opacity:.6;cursor:wait;transform:none}
-.btn{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:10px 18px;font:600 .95rem inherit;font-family:inherit;cursor:pointer;min-height:44px}.btn:hover{border-color:var(--neon)}.btn.d{color:var(--red)}
-.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#241500;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center;z-index:9}#toast.on{opacity:1}
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.set label{display:flex;flex-direction:column;gap:6px;font-weight:600}.set label.ck{flex-direction:row;align-items:center;min-height:44px}.set label.ck input{width:22px;height:22px}.hint{color:var(--mu);font-weight:400;font-size:.85rem}
-.h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}.h b{font:800 1.25rem ui-monospace,Menlo,monospace;color:var(--gold)}.mu{color:var(--mu);font-size:.85rem}
-.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.br{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.9rem}.br i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--neon),var(--gold));transition:width .6s;min-width:2px}.br span:first-child{width:3.2em;color:var(--mu)}
-textarea{width:100%;min-height:120px;background:var(--cell);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;font:.85rem ui-monospace,monospace}
-@media(prefers-reduced-motion:reduce){*,body::before{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><a class="logo" href="#home">★ LUCKYROLL</a><button id="mb" aria-label="Menu" aria-expanded="false">☰</button><nav id="nv" aria-label="Main"><a href="#home" data-r="home">Home</a><a href="#gen" data-r="gen">Random Number Generator</a><a href="#history" data-r="history">History</a><a href="#stats" data-r="stats">Statistics</a><a href="#settings" data-r="settings">Settings</a></nav></header>
-<main id="app"></main><div id="toast" role="status" aria-live="polite"></div>
+:root{--bg:#0e1626;--panel:#16213a;--panel2:#1c2a49;--line:#2a3a5e;--text:#e6ecf8;--mute:#8c9bba;--green:#34d399;--red:#f87171;--orange:#fb923c;--blue:#7aa2f7}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Leelawadee UI","Noto Sans Thai","Lao UI","Noto Sans Lao",DokChampa,sans-serif}
+header{padding:20px 24px 4px;max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mute)}
+main{max-width:1280px;margin:auto;padding:16px 24px 48px;display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}header{padding:16px 12px 0}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+textarea{width:100%;height:340px;resize:vertical;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace}
+textarea:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 14px;font:inherit;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--blue)}
+.go{background:var(--green);color:#052e1f;border-color:var(--green);font-weight:600}
+.red{background:var(--red);color:#3b0a0a;border-color:var(--red);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:13px}
+.s-g{border-left-color:var(--green)}.s-r{border-left-color:var(--red)}.s-o{border-left-color:var(--orange)}.s-b{border-left-color:var(--blue)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button[aria-selected=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input[type=search]{flex:1;min-width:160px;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:460px;overflow:auto}
+.chip{padding:5px 0;text-align:center;border-radius:6px;font:14px ui-monospace,Consolas,monospace;border:1px solid}
+.c-r{color:var(--red);border-color:#5b2630;background:#2a1620}
+.c-o{color:var(--orange);border-color:#5c3a22;background:#2b2018}
+.c-g{color:var(--green);border-color:#1f5a46;background:#122a27}
+.tw{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--panel2);cursor:pointer}
+td.n{text-align:right}th.n{text-align:right}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px}
+.t-r{background:#2a1620;color:var(--red)}.t-o{background:#2b2018;color:var(--orange)}.t-g{background:#122a27;color:var(--green)}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--green);color:#052e1f;padding:8px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.note{color:var(--mute);font-size:13px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 data-i="title"></h1><p data-i="sub"></p></div>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="th">ไทย</option><option value="lo">ລາວ</option><option value="vi">Tiếng Việt</option></select>
+</header>
+<main>
+  <section class="card" aria-label="Input">
+    <label for="inp" style="font-weight:600" data-i="paste"></label>
+    <textarea id="inp" spellcheck="false" placeholder="695=229/29/26/26/5&#10;570-530=10&#10;095-50฿บน&#10;501.541.581.510.550.590"></textarea>
+    <div class="row">
+      <button class="go" id="analyze" data-i="analyze"></button>
+      <button id="clear" data-i="clear"></button>
+      <label class="btn"><span data-i="upload"></span><input id="file" type="file" accept=".txt,.csv,text/plain,text/csv" hidden></label>
+    </div>
+    <p class="note" data-i="note"></p>
+  </section>
+
+  <section aria-label="Results">
+    <div class="tabs" id="digits" aria-label="Digit length"><button data-len="1" data-i="d1"></button><button data-len="2" data-i="d2"></button><button data-len="3" data-i="d3"></button></div>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="bar">
+        <input type="search" id="q" data-ph="search" data-al="search">
+        <span id="count" class="note" style="margin:0"></span>
+      </div>
+      <div id="view"></div>
+      <div class="row">
+        <button class="red" id="cpMissing" data-i="cpMissing"></button>
+        <button id="cpAll" data-i="cpAll"></button>
+        <button id="dlXlsx" data-i="dlXlsx"></button>
+        <button id="dlCsv" data-i="dlCsv"></button>
+        <button id="dlTxt" data-i="dlTxt"></button>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
 <script>
-const $=s=>document.querySelector(s),app=$("#app");
-const ld=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const DEF={digits:6,qty:1,speed:1,dur:4,sound:false,auto:false,dup:true,save:true,min:"",max:"",ex:""};
-let st={...DEF,...ld("lr_set",{})},hist=ld("lr_hist",[]),cur=null,busy=false,idle=null,autoT=null,ac=null,armed=false;
-const route=()=>location.hash.slice(1)||"home",reduce=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
-async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(x){return false}}}
-function rnd(n){const N=BigInt(n),M=1n<<64n,lim=M-(M%N),u=new Uint32Array(2);let x;do{crypto.getRandomValues(u);x=(BigInt(u[0])<<32n)|BigInt(u[1])}while(x>=lim);return Number(x%N)}
-function err(m){toast(m);return null}
-function gen(){const d=+st.digits,top=10**d-1,lo=st.min===""?0:Math.max(0,Math.floor(+st.min)),hi=st.max===""?top:Math.min(top,Math.floor(+st.max));
-if(isNaN(lo)||isNaN(hi)||lo>hi)return err("Please check your number range.");
-const ex=new Set(String(st.ex).split(/[\s,;]+/).filter(x=>/^\d+$/.test(x)).map(Number).filter(x=>x>=lo&&x<=hi)),size=hi-lo+1-ex.size,q=+st.qty;
-if(size<=0)return err("No numbers are available with these settings.");
-if(!st.dup&&q>size)return err(`Only ${size} different numbers are available. Lower the quantity or allow duplicates.`);
-const out=[],seen=new Set();let tries=0;
-while(out.length<q&&tries++<200000){const v=lo+rnd(hi-lo+1);if(ex.has(v)||(!st.dup&&seen.has(v)))continue;seen.add(v);out.push(String(v).padStart(d,"0"))}
-return out.length===q?out:err("Couldn’t generate enough numbers. Try a wider range.")}
-function beep(f,t,v=.04,ty="sine"){if(!st.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch(e){}}
-function setFs(){const o=$("#out");if(!o)return;const d=+st.digits,m=+st.qty>1;o.style.setProperty("--fs",Math.max(16,Math.min(m?48:76,(o.clientWidth-(m?56:0))/(d*.9)))+"px")}
-function paint(){const o=$("#out");if(!o)return;clearInterval(idle);const d=+st.digits,rows=cur?cur.res:Array.from({length:Math.min(+st.qty,5)},()=>"0".repeat(d)),multi=rows.length>1;
-o.innerHTML=rows.map((r,i)=>`<div class="row">${multi?`<span class="rl">#${i+1}</span>`:""}<div class="res${cur&&!busy?" fin":""}${cur?"":" idle"}" role="img" aria-label="${busy?"Drawing":"Result "+(i+1)+": "+r}">${[...r].map(c=>`<span class="dg${busy?" roll":""}">${busy?Math.random()*10|0:c}</span>`).join("")}</div></div>`).join("");
-setFs();if(!cur&&!reduce())idle=setInterval(()=>document.querySelectorAll(".res.idle .dg").forEach(c=>c.textContent=Math.random()*10|0),160);sync()}
-function sync(){const b=$("#go");if(!b)return;b.disabled=busy;b.textContent=busy?"DRAWING...":cur?"DRAW AGAIN":"START DRAW";$("#lab").textContent=cur&&!busy?"RESULT":"";$("#acts").hidden=!(cur&&!busy);const s=$("#sv");if(s){s.disabled=!!(cur&&cur.saved);s.textContent=cur&&cur.saved?"SAVED ✓":"SAVE RESULT"}}
-function saveCur(){if(!cur||cur.saved)return;const ts=Date.now(),d=+st.digits;hist=[...cur.res.map((n,i)=>({id:ts+"-"+i,ts,d,seq:i+1,n})),...hist].slice(0,1000);sv("lr_hist",hist);cur.saved=true}
-function draw(){if(busy)return;clearTimeout(autoT);const res=gen();if(!res)return;cur={res,saved:false};busy=true;paint();animate()}
-function animate(){const rows=[...document.querySelectorAll(".res")],R=rows.length,d=+st.digits,D=st.dur*1000,spd=+st.speed,cells=[];
-rows.forEach((r,i)=>[...r.children].forEach((c,k)=>cells.push({c,v:cur.res[i][k],stop:D*(.3+.7*((i*d+k+1)/(R*d))),next:0,done:false,last:k===d-1})));
-if(reduce()){cells.forEach(x=>{x.c.textContent=x.v;x.c.className="dg"});return finish()}
-const t0=performance.now();let lt=0;
-(function f(now){const t=now-t0;let left=0;for(const x of cells){if(x.done)continue;if(t>=x.stop){x.done=true;x.c.textContent=x.v;x.c.className="dg stop";if(x.last)beep(520+x.stop/D*400,.08,.05,"triangle");continue}left++;
-if(t>=x.next){x.c.textContent=Math.random()*10|0;const p=t/x.stop;x.next=t+(35+300*p*p*p)*spd}}
-if(now-lt>90){lt=now;beep(260+Math.random()*180,.03,.015,"square")}
-left?requestAnimationFrame(f):finish()})(t0)}
-function finish(){busy=false;if(st.save)saveCur();document.querySelectorAll(".res").forEach(r=>r.classList.add("fin"));[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.4,.05,"triangle"),i*120));sync();
-if(st.auto)autoT=setTimeout(()=>{if($("#out")&&!busy)draw()},3000)}
-const chips=(k,a)=>a.map(v=>`<button class="chip" data-set="${k}:${v}" aria-pressed="${+st[k]===v}">${v}</button>`).join("");
-function home(){return `<h1>LET THE NUMBERS ROLL</h1><p class="sub">Generate your random numbers and watch the draw unfold.</p><section class="card gen" id="gen" aria-label="Number generator"><div class="ctl"><div class="grp"><span>Digits</span>${chips("digits",[2,3,4,5,6])}<input type="number" min="1" max="10" value="${st.digits}" data-k="digits" aria-label="Custom number of digits (1 to 10)"></div><div class="grp"><span>Results</span>${chips("qty",[1,5,10])}<input type="number" min="1" max="20" value="${st.qty}" data-k="qty" aria-label="Number of results (1 to 20)"></div><button class="chip" style="padding:0 14px" data-sound aria-pressed="${st.sound}">${st.sound?"🔊 Sound on":"🔇 Sound off"}</button></div>
-<div id="lab"></div><div id="out"></div><button class="big" id="go" data-go>START DRAW</button><div class="acts" id="acts" hidden><button class="btn" data-copy>COPY NUMBER</button><button class="btn" id="sv" data-save>SAVE RESULT</button></div></section>`}
-function histv(){return `<h1>History</h1><section class="card">${hist.length?hist.map(h=>{const dt=new Date(h.ts);return `<div class="h"><div><b>${h.n}</b><div class="mu">${dt.toLocaleDateString()} · ${dt.toLocaleTimeString()} · ${h.d}-digit · draw #${h.seq}</div></div><div><button class="btn" data-c1="${h.n}">Copy</button> <button class="btn d" data-del="${h.id}">Delete</button></div></div>`}).join(""):`<p class="mu">No saved results yet. Start a draw and it will appear here.</p>`}${hist.length?`<div class="acts"><button class="btn" data-exp>Export CSV</button><button class="btn d" data-clr>${armed?"Click again to confirm":"Clear history"}</button></div>`:""}<div id="exp"></div></section>`}
-function statv(){const n=hist.length,dc=Array(10).fill(0),dec=Array(10).fill(0);let odd=0;hist.forEach(h=>{[...h.n].forEach(c=>dc[c]++);if(+h.n%2)odd++;dec[Math.min(9,Math.floor(+h.n/10**h.d*10))]++});
-const tot=dc.reduce((a,b)=>a+b,0),mx=Math.max(...dc),mn=Math.min(...dc),bar=(l,v,m,t)=>`<div class="br"><span>${l}</span><i style="width:${m?v/m*100:0}%"></i><span>${v}${t?` (${Math.round(v/t*100)}%)`:""}</span></div>`;
-if(!n)return `<h1>Statistics</h1><section class="card"><p class="mu">Generate and save some numbers to see statistics here.</p></section>`;
-return `<h1>Statistics</h1><p class="sub">${n} numbers saved · ${tot} digits counted</p><div class="st"><div class="card"><h2>Digit frequency</h2>${dc.map((v,i)=>bar(i,v,mx,tot)).join("")}<p class="mu">Most frequent: ${dc.map((v,i)=>v===mx?i:"").join(" ")} · Least frequent: ${dc.map((v,i)=>v===mn?i:"").join(" ")}</p></div><div class="card"><h2>Odd / even</h2>${bar("Odd",odd,n,n)}${bar("Even",n-odd,n,n)}<h2 style="margin-top:1em">Distribution by range tenth</h2>${dec.map((v,i)=>bar(i*10+"%",v,Math.max(...dec),0)).join("")}</div></div><p class="mu" style="margin-top:16px">Statistics describe past random draws only. Each draw is independent, and these numbers cannot predict any future lottery result.</p>`}
-const num=(k,l,h,mn,mx)=>`<label>${l}<input type="number" min="${mn}" max="${mx}" value="${st[k]}" data-k="${k}">${h?`<span class="hint">${h}</span>`:""}</label>`,ck=(k,l)=>`<label class="ck"><input type="checkbox" data-k="${k}" ${st[k]?"checked":""}>&nbsp;${l}</label>`;
-function setv(){return `<h1>Settings</h1><section class="card set">${num("digits","Number of digits","1 to 10. Leading zeros are kept.",1,10)}${num("qty","Results per draw","1 to 20",1,20)}<label>Animation speed<select data-k="speed">${[[1.6,"Slow"],[1,"Normal"],[.6,"Fast"]].map(([v,l])=>`<option value="${v}" ${+st.speed===v?"selected":""}>${l}</option>`).join("")}</select></label><label>Animation duration: <output id="dv">${st.dur}</output> s<input type="range" min="2" max="10" step="1" value="${st.dur}" data-k="dur"></label>
-<label>Range minimum<input type="number" min="0" value="${st.min}" placeholder="0" data-k="min"></label><label>Range maximum<input type="number" min="0" value="${st.max}" placeholder="All numbers" data-k="max"></label><label>Exclude numbers<input type="text" value="${st.ex}" placeholder="e.g. 13, 666, 7" data-k="ex"><span class="hint">Separate with commas or spaces.</span></label>
-<div>${ck("dup","Allow duplicates")}${ck("sound","Sound effects (off by default)")}${ck("auto","Auto-draw every few seconds")}${ck("save","Save results to history automatically")}</div></section><p class="mu" style="margin-top:12px">Sounds are generated in your browser, so no audio files are needed.</p>`}
-function render(){const r=route();clearInterval(idle);document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(r==="gen"?"home":r)||a.dataset.r===r));
-app.innerHTML=r==="history"?histv():r==="stats"?statv():r==="settings"?setv():home();$("#nv").classList.remove("open");
-if(r==="home"||r==="gen"){paint();if(r==="gen")$("#gen").scrollIntoView()}else window.scrollTo(0,0)}
-function setVal(k,v){if(busy)return toast("Please wait for the draw to finish.");const lim={digits:[1,10],qty:[1,20],dur:[2,10]};if(lim[k]){v=Math.round(+v);if(isNaN(v))return;v=Math.min(lim[k][1],Math.max(lim[k][0],v))}
-if(k==="digits"||k==="qty")cur=null;st[k]=v;sv("lr_set",st);if(k==="auto"&&!v)clearTimeout(autoT);if(k==="dur")$("#dv").textContent=v}
-app.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
-if("go" in b.dataset)draw();
-else if(b.dataset.set){const[k,v]=b.dataset.set.split(":");setVal(k,+v);render()}
-else if("sound" in b.dataset){st.sound=!st.sound;sv("lr_set",st);beep(600,.1);render()}
-else if("copy" in b.dataset)toast(await copyText(cur.res.join("\n"))?"Number copied successfully!":"Copy failed. Please copy manually.");
-else if("save" in b.dataset){saveCur();sync();toast("Result saved to history.")}
-else if(b.dataset.c1)toast(await copyText(b.dataset.c1)?"Number copied successfully!":"Copy failed.");
-else if(b.dataset.del){hist=hist.filter(h=>h.id!==b.dataset.del);sv("lr_hist",hist);render()}
-else if("clr" in b.dataset){if(armed){hist=[];sv("lr_hist",hist);armed=false}else{armed=true;setTimeout(()=>{armed=false},4000)}render()}
-else if("exp" in b.dataset){const csv="number,date,time,digits,draw_sequence\n"+hist.map(h=>{const d=new Date(h.ts);return [h.n,d.toLocaleDateString(),d.toLocaleTimeString(),h.d,h.seq].join(",")}).join("\n");$("#exp").innerHTML=`<p class="mu">CSV export (select and copy if it wasn’t copied automatically):</p><textarea readonly>${csv}</textarea>`;if(await copyText(csv))toast("CSV copied to clipboard.")}});
-app.addEventListener("change",e=>{const i=e.target.closest("[data-k]");if(!i)return;const k=i.dataset.k;setVal(k,i.type==="checkbox"?i.checked:i.tagName==="SELECT"?+i.value:i.value);if(["digits","qty"].includes(k))render()});
-app.addEventListener("input",e=>{const i=e.target;if(i.type==="range")setVal(i.dataset.k,i.value)});
-$("#mb").onclick=()=>{const n=$("#nv"),o=n.classList.toggle("open");$("#mb").setAttribute("aria-expanded",o)};
-window.addEventListener("hashchange",render);window.addEventListener("resize",setFs);render();
-</script></body></html>
+//CORE-START
+// Every run of ASCII digits is one number. Everything else is a separator.
+function extract(text){ return text.match(/[0-9]+/g) || []; }
+
+function analyze(text,len){
+  len = len || 3;
+  const size = Math.pow(10,len);
+  const entries = extract(text);
+  const freq = new Array(size).fill(0);
+  const other = new Map(); // numbers whose digit count differs from len
+  let inLen = 0;
+  for (const e of entries){
+    if (e.length === len){ freq[+e]++; inLen++; }
+    else other.set(e, (other.get(e) || 0) + 1);
+  }
+  const pad = i => String(i).padStart(len, "0");
+  const missing = [], dups = [], singles = [];
+  for (let i = 0; i < size; i++){
+    if (freq[i] === 0) missing.push(pad(i));
+    else if (freq[i] === 1) singles.push(pad(i));
+    else dups.push([pad(i), freq[i]]);
+  }
+  return {len, size, entries:entries.length, inLen, unique:size-missing.length, freq, missing, dups, singles, other, pad};
+}
+//CORE-END
+
+const $ = id => document.getElementById(id);
+
+/* ---------- Languages ---------- */
+const L = {
+en:{title:"Smart Number Analyzer",sub:"Paste any messy list. Find every 1, 2 or 3-digit number that never appears.",paste:"Paste numbers or text",analyze:"Analyze",clear:"Clear",upload:"Upload TXT / CSV",note:"Results update as you type or paste. Everything runs in your browser; nothing is uploaded or stored.",d1:"1-digit (0–9)",d2:"2-digit (00–99)",d3:"3-digit (000–999)",search:"Search numbers",cpMissing:"Copy Missing Numbers",cpAll:"Copy All Results",dlXlsx:"Export Excel (.xlsx)",dlCsv:"Export CSV",dlTxt:"Download missing (.txt)",
+total:"Total entries",lenEntries:"{n}-digit entries",uniq:"Unique of {s}",dups:"Duplicates",once:"Appear once",missing:"Missing",
+tab_missing:"Missing",tab_dups:"Duplicates",tab_singles:"Single",tab_freq:"Frequency table",tab_other:"Other lengths",shown:"{n} shown",none:"Nothing to show.",noDups:"No duplicates.",
+hNum:"Number",hCount:"Count",hStatus:"Status",stMissing:"Missing",stSingle:"Single",stDuplicate:"Duplicate",notLen:"Not {n}-digit",
+cMissing:"Missing numbers copied",cAll:"All results copied",cFail:"Copy failed"},
+th:{title:"ตัววิเคราะห์เลขอัจฉริยะ",sub:"วางรายการที่ยุ่งเหยิงได้เลย แล้วค้นหาเลข 1, 2 หรือ 3 หลักที่ไม่เคยปรากฏ",paste:"วางตัวเลขหรือข้อความ",analyze:"วิเคราะห์",clear:"ล้าง",upload:"อัปโหลด TXT / CSV",note:"ผลลัพธ์อัปเดตทันทีเมื่อพิมพ์หรือวาง ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลดหรือจัดเก็บข้อมูล",d1:"1 หลัก (0–9)",d2:"2 หลัก (00–99)",d3:"3 หลัก (000–999)",search:"ค้นหาตัวเลข",cpMissing:"คัดลอกเลขที่ขาด",cpAll:"คัดลอกผลทั้งหมด",dlXlsx:"ส่งออก Excel (.xlsx)",dlCsv:"ส่งออก CSV",dlTxt:"ดาวน์โหลดเลขที่ขาด (.txt)",
+total:"รายการทั้งหมด",lenEntries:"รายการ {n} หลัก",uniq:"ไม่ซ้ำจาก {s}",dups:"เลขซ้ำ",once:"ปรากฏครั้งเดียว",missing:"เลขที่ขาด",
+tab_missing:"เลขที่ขาด",tab_dups:"เลขซ้ำ",tab_singles:"ปรากฏครั้งเดียว",tab_freq:"ตารางความถี่",tab_other:"จำนวนหลักอื่น",shown:"แสดง {n} รายการ",none:"ไม่มีข้อมูลที่จะแสดง",noDups:"ไม่มีเลขซ้ำ",
+hNum:"เลข",hCount:"จำนวน",hStatus:"สถานะ",stMissing:"ขาด",stSingle:"ครั้งเดียว",stDuplicate:"ซ้ำ",notLen:"ไม่ใช่ {n} หลัก",
+cMissing:"คัดลอกเลขที่ขาดแล้ว",cAll:"คัดลอกผลทั้งหมดแล้ว",cFail:"คัดลอกไม่สำเร็จ"},
+lo:{title:"ເຄື່ອງວິເຄາະເລກອັດສະລິຍະ",sub:"ວາງລາຍການທີ່ສັບສົນໄດ້ເລີຍ ແລ້ວຫາເລກ 1, 2 ຫຼື 3 ຫຼັກທີ່ບໍ່ເຄີຍປາກົດ",paste:"ວາງເລກ ຫຼື ຂໍ້ຄວາມ",analyze:"ວິເຄາະ",clear:"ລຶບ",upload:"ອັບໂຫຼດ TXT / CSV",note:"ຜົນລັບອັບເດດທັນທີເມື່ອພິມ ຫຼື ວາງ. ທຸກຢ່າງເຮັດວຽກໃນເບຣາເຊີຂອງທ່ານ, ບໍ່ມີການອັບໂຫຼດ ຫຼື ເກັບຂໍ້ມູນ.",d1:"1 ຫຼັກ (0–9)",d2:"2 ຫຼັກ (00–99)",d3:"3 ຫຼັກ (000–999)",search:"ຄົ້ນຫາເລກ",cpMissing:"ສຳເນົາເລກທີ່ຂາດ",cpAll:"ສຳເນົາຜົນທັງໝົດ",dlXlsx:"ສົ່ງອອກ Excel (.xlsx)",dlCsv:"ສົ່ງອອກ CSV",dlTxt:"ດາວໂຫຼດເລກທີ່ຂາດ (.txt)",
+total:"ລາຍການທັງໝົດ",lenEntries:"ລາຍການ {n} ຫຼັກ",uniq:"ບໍ່ຊ້ຳຈາກ {s}",dups:"ເລກຊ້ຳ",once:"ປາກົດຄັ້ງດຽວ",missing:"ເລກທີ່ຂາດ",
+tab_missing:"ເລກທີ່ຂາດ",tab_dups:"ເລກຊ້ຳ",tab_singles:"ປາກົດຄັ້ງດຽວ",tab_freq:"ຕາຕະລາງຄວາມຖີ່",tab_other:"ຈຳນວນຫຼັກອື່ນ",shown:"ສະແດງ {n} ລາຍການ",none:"ບໍ່ມີຂໍ້ມູນສະແດງ",noDups:"ບໍ່ມີເລກຊ້ຳ",
+hNum:"ເລກ",hCount:"ຈຳນວນ",hStatus:"ສະຖານະ",stMissing:"ຂາດ",stSingle:"ຄັ້ງດຽວ",stDuplicate:"ຊ້ຳ",notLen:"ບໍ່ແມ່ນ {n} ຫຼັກ",
+cMissing:"ສຳເນົາເລກທີ່ຂາດແລ້ວ",cAll:"ສຳເນົາຜົນທັງໝົດແລ້ວ",cFail:"ສຳເນົາບໍ່ສຳເລັດ"},
+vi:{title:"Trình phân tích số thông minh",sub:"Dán danh sách lộn xộn bất kỳ. Tìm mọi số 1, 2 hoặc 3 chữ số chưa từng xuất hiện.",paste:"Dán số hoặc văn bản",analyze:"Phân tích",clear:"Xóa",upload:"Tải lên TXT / CSV",note:"Kết quả cập nhật khi bạn gõ hoặc dán. Mọi thứ chạy trong trình duyệt của bạn; không có gì được tải lên hay lưu trữ.",d1:"1 chữ số (0–9)",d2:"2 chữ số (00–99)",d3:"3 chữ số (000–999)",search:"Tìm số",cpMissing:"Sao chép số còn thiếu",cpAll:"Sao chép tất cả kết quả",dlXlsx:"Xuất Excel (.xlsx)",dlCsv:"Xuất CSV",dlTxt:"Tải số còn thiếu (.txt)",
+total:"Tổng số mục",lenEntries:"Số mục {n} chữ số",uniq:"Duy nhất / {s}",dups:"Trùng lặp",once:"Xuất hiện 1 lần",missing:"Còn thiếu",
+tab_missing:"Còn thiếu",tab_dups:"Trùng lặp",tab_singles:"Xuất hiện 1 lần",tab_freq:"Bảng tần suất",tab_other:"Độ dài khác",shown:"Hiển thị {n}",none:"Không có gì để hiển thị.",noDups:"Không có số trùng.",
+hNum:"Số",hCount:"Số lần",hStatus:"Trạng thái",stMissing:"Thiếu",stSingle:"Một lần",stDuplicate:"Trùng",notLen:"Không phải {n} chữ số",
+cMissing:"Đã sao chép số còn thiếu",cAll:"Đã sao chép tất cả kết quả",cFail:"Sao chép thất bại"}
+};
+let lang = "en";
+try{ lang = localStorage.getItem("lang") || ""; }catch(e){}
+if (!L[lang]){ const n=(navigator.language||"en").slice(0,2); lang = L[n] ? n : "en"; }
+const t = (k,v) => { let x = (L[lang][k] ?? L.en[k] ?? k); if (v) for (const a in v) x = x.replace("{"+a+"}", v[a]); return x; };
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.title = t("title");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+  document.querySelectorAll("[data-al]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.al)));
+  $("lang").value = lang;
+}
+const TABS = ["missing","dups","singles","freq","other"];
+let LEN = 3, R = analyze("",3), tab = "missing", sortKey = "n", sortDir = 1, timer;
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1600);}
+function copy(text,msg){
+  const done=()=>toast(msg);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done,()=>fallback());
+  else fallback();
+  function fallback(){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){toast(t("cFail"));}a.remove();}
+}
+function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+
+function run(){
+  R = analyze($("inp").value, LEN);
+  document.querySelectorAll("#digits button").forEach(b=>b.setAttribute("aria-selected", +b.dataset.len===LEN));
+  $("stats").innerHTML = [
+    ["s-g",R.entries,t("total")],
+    ["s-b",R.inLen,t("lenEntries",{n:LEN})],
+    ["s-g",R.unique,t("uniq",{s:R.size.toLocaleString()})],
+    ["s-o",R.dups.length,t("dups")],
+    ["s-b",R.singles.length,t("once")],
+    ["s-r",R.missing.length,t("missing")]
+  ].map(s=>`<div class="stat ${s[0]}"><b>${s[1].toLocaleString()}</b><span>${s[2]}</span></div>`).join("");
+  render();
+}
+
+function status(c){return c===0?['Missing','t-r']:c===1?['Single','t-g']:['Duplicate','t-o'];}
+
+function render(){
+  $("tabs").innerHTML = TABS.map(k=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}">${t("tab_"+k)}</button>`).join("");
+  const q = $("q").value.trim();
+  const f = s => !q || s.includes(q);
+  let html = "", n = 0;
+  if (tab==="missing"||tab==="singles"){
+    const list = (tab==="missing"?R.missing:R.singles).filter(f); n = list.length;
+    const cls = tab==="missing"?"c-r":"c-g";
+    html = n ? `<div class="chips">${list.map(x=>`<span class="chip ${cls}">${x}</span>`).join("")}</div>` : `<div class="empty">${t("none")}</div>`;
+  } else if (tab==="dups"){
+    const list = R.dups.filter(d=>f(d[0])); n = list.length;
+    html = n ? `<div class="chips">${list.map(d=>`<span class="chip c-o" title="${d[1]} times">${d[0]}×${d[1]}</span>`).join("")}</div>` : `<div class="empty">${t("noDups")}</div>`;
+  } else {
+    let rows;
+    if (tab==="freq") rows = R.freq.map((c,i)=>[R.pad(i),c]); else rows = [...R.other.entries()];
+    rows = rows.filter(r=>f(r[0]));
+    rows.sort((a,b)=> sortKey==="n" ? a[0].localeCompare(b[0],"en",{numeric:true})*sortDir : (a[1]-b[1])*sortDir || a[0].localeCompare(b[0]));
+    n = rows.length;
+    html = n ? `<div class="tw"><table><thead><tr><th data-s="n">${t("hNum")}</th><th data-s="c" class="n">${t("hCount")}</th><th>${t("hStatus")}</th></tr></thead><tbody>${rows.map(r=>{const s=tab==="freq"?status(r[1]):["","t-b"];const lab=tab==="freq"?t("st"+s[0]):t("notLen",{n:LEN});return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td><span class="tag ${s[1]}">${lab}</span></td></tr>`}).join("")}</tbody></table></div>` : `<div class="empty">${t("none")}</div>`;
+  }
+  $("view").innerHTML = html;
+  $("count").textContent = t("shown",{n:n.toLocaleString()});
+}
+
+const missingText = () => R.missing.join("\n");
+function allText(){
+  const L = ["SUMMARY",
+    "Total entries: "+R.entries, LEN+"-digit entries: "+R.inLen, "Unique "+LEN+"-digit numbers: "+R.unique,
+    "Duplicates: "+R.dups.length, "Appear once: "+R.singles.length, "Missing: "+R.missing.length,
+    "", "MISSING NUMBERS", missingText(),
+    "", "DUPLICATE NUMBERS (number, count)", ...R.dups.map(d=>d[0]+"\t"+d[1]),
+    "", "SINGLE OCCURRENCE", R.singles.join("\n")];
+  return L.join("\n");
+}
+function csvText(){
+  return "Number,Count,Status\n"+R.freq.map((c,i)=>R.pad(i)+","+c+","+status(c)[0]).join("\n");
+}
+
+/* ---------- Minimal .xlsx writer (ZIP, stored, no libraries) ---------- */
+const CRC = (()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+const crc32 = b => {let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
+function zip(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const u16 = v => [v&255,v>>8&255], u32 = v => [v&255,v>>8&255,v>>16&255,v>>>24&255];
+  for (const [name,str] of files){
+    const nb = enc.encode(name), d = enc.encode(str), c = crc32(d);
+    const lh = new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),0,0]);
+    parts.push(lh,nb,d);
+    central.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),nb);
+    off += lh.length + nb.length + d.length;
+  }
+  const csize = central.reduce((a,b)=>a+b.length,0);
+  const end = new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(csize),...u32(off),0,0]);
+  return new Blob([...parts,...central,end],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function sheetXml(rows){
+  const col = i => String.fromCharCode(65+i);
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="3" width="22" customWidth="1"/></cols><sheetData>'+
+    rows.map((r,y)=>`<row r="${y+1}">`+r.map((v,x)=>typeof v==="number"?`<c r="${col(x)}${y+1}"><v>${v}</v></c>`:`<c r="${col(x)}${y+1}" t="inlineStr"><is><t>${esc(v)}</t></is></c>`).join("")+"</row>").join("")+"</sheetData></worksheet>";
+}
+function xlsx(){
+  const sheets = [
+    ["Summary",[["Metric","Value"],["Total extracted entries",R.entries],[LEN+"-digit entries",R.inLen],["Unique "+LEN+"-digit numbers",R.unique],["Duplicate numbers",R.dups.length],["Numbers appearing once",R.singles.length],["Missing numbers",R.missing.length],[],["Missing by length (all)"],...[1,2,3].map(l=>{const x=analyze($("inp").value,l);return [l+"-digit: entries / missing",x.inLen+" / "+x.missing.length];})]],
+    ["Missing Numbers",[["Number"],...R.missing.map(x=>[x])]],
+    ["Duplicate Numbers",[["Number","Count"],...R.dups]],
+    ["All Number Frequencies",[["Number","Count","Status"],...R.freq.map((c,i)=>[R.pad(i),c,status(c)[0]])]]
+  ];
+  const ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const files = [
+    ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")+"</Types>"],
+    ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8"?><workbook ${ns} xmlns:r="${rel}"><sheets>`+sheets.map((s,i)=>`<sheet name="${s[0]}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")+"</sheets></workbook>"],
+    ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${rel}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")+"</Relationships>"],
+    ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s[1])])
+  ];
+  return zip(files);
+}
+
+/* ---------- Events ---------- */
+$("inp").addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(run,250);});
+$("analyze").onclick = run;
+$("clear").onclick = ()=>{$("inp").value="";$("q").value="";run();};
+$("q").addEventListener("input",render);
+$("lang").onchange = e=>{lang=e.target.value;try{localStorage.setItem("lang",lang);}catch(x){}applyLang();run();};
+$("digits").onclick = e=>{const l=+e.target.dataset.len;if(l){LEN=l;run();}};
+$("tabs").onclick = e=>{const k=e.target.dataset.k;if(k){tab=k;render();}};
+$("view").onclick = e=>{const th=e.target.closest("th[data-s]");if(th){const k=th.dataset.s;sortDir=k===sortKey?-sortDir:1;sortKey=k;render();}};
+$("cpMissing").onclick = ()=>copy(missingText(),t("cMissing"));
+$("cpAll").onclick = ()=>copy(allText(),t("cAll"));
+$("dlXlsx").onclick = ()=>download("number-analysis-"+LEN+"digit.xlsx",xlsx());
+$("dlCsv").onclick = ()=>download("number-analysis-"+LEN+"digit.csv",new Blob(["\ufeff"+csvText()],{type:"text/csv"}));
+$("dlTxt").onclick = ()=>download("missing-numbers-"+LEN+"digit.txt",new Blob([missingText()+"\n"],{type:"text/plain"}));
+$("file").onchange = e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("inp").value=r.result;run();};r.readAsText(f);e.target.value="";};
+applyLang();
+run();
+</script>
+</body>
+</html>
