@@ -1,282 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Number Analyzer</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky Number Business Manager</title>
 <style>
-:root{--bg:#0e1626;--panel:#16213a;--panel2:#1c2a49;--line:#2a3a5e;--text:#e6ecf8;--mute:#8c9bba;--green:#34d399;--red:#f87171;--orange:#fb923c;--blue:#7aa2f7}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Leelawadee UI","Noto Sans Thai","Lao UI","Noto Sans Lao",DokChampa,sans-serif}
-header{padding:20px 24px 4px;max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
-select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit}
-h1{margin:0;font-size:26px;letter-spacing:-.01em}
-header p{margin:4px 0 0;color:var(--mute)}
-main{max-width:1280px;margin:auto;padding:16px 24px 48px;display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:20px;align-items:start}
-@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}header{padding:16px 12px 0}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-textarea{width:100%;height:340px;resize:vertical;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace}
-textarea:focus,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 14px;font:inherit;cursor:pointer}
-button:hover,.btn:hover{border-color:var(--blue)}
-.go{background:var(--green);color:#052e1f;border-color:var(--green);font-weight:600}
-.red{background:var(--red);color:#3b0a0a;border-color:var(--red);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
-.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:10px 12px}
-.stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
-.stat span{color:var(--mute);font-size:13px}
-.s-g{border-left-color:var(--green)}.s-r{border-left-color:var(--red)}.s-o{border-left-color:var(--orange)}.s-b{border-left-color:var(--blue)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tabs button[aria-selected=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-input[type=search]{flex:1;min-width:160px;background:#0b1220;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;max-height:460px;overflow:auto}
-.chip{padding:5px 0;text-align:center;border-radius:6px;font:14px ui-monospace,Consolas,monospace;border:1px solid}
-.c-r{color:var(--red);border-color:#5b2630;background:#2a1620}
-.c-o{color:var(--orange);border-color:#5c3a22;background:#2b2018}
-.c-g{color:var(--green);border-color:#1f5a46;background:#122a27}
-.tw{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:8px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--line)}
-th{position:sticky;top:0;background:var(--panel2);cursor:pointer}
-td.n{text-align:right}th.n{text-align:right}
-.tag{font-size:12px;padding:2px 8px;border-radius:99px}
-.t-r{background:#2a1620;color:var(--red)}.t-o{background:#2b2018;color:var(--orange)}.t-g{background:#122a27;color:var(--green)}
-.empty{padding:24px;text-align:center;color:var(--mute)}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--green);color:#052e1f;padding:8px 16px;border-radius:8px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
-#toast.on{opacity:1}
-.note{color:var(--mute);font-size:13px;margin:10px 0 0}
-</style>
-</head>
+:root{--bg:#0c1424;--panel:#14213a;--panel2:#1b2b49;--line:#2b3c5e;--text:#edf2ff;--muted:#9aa9c5;--green:#34d399;--red:#fb7185;--orange:#fb923c;--blue:#82aaff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{max-width:1250px;margin:auto;padding:24px 22px 10px}h1{margin:0;font-size:26px}h2{font-size:19px;margin:0 0 12px}p{color:var(--muted)}.sub{margin:4px 0 0;color:var(--muted)}main{max-width:1250px;margin:auto;padding:12px 22px 50px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.nav button,.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;font:inherit}.nav button.active{background:var(--green);color:#052e22;border-color:var(--green);font-weight:700}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}.stat{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:9px;padding:12px}.stat b{display:block;font-size:25px;font-variant-numeric:tabular-nums}.stat span{color:var(--muted);font-size:13px}textarea,input,select{background:#091221;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px;font:inherit;width:100%}textarea{min-height:260px;resize:vertical;font-family:ui-monospace,Consolas,monospace}label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.primary{background:var(--green);color:#052e22;border-color:var(--green);font-weight:700}.danger{background:#4b1e2b;border-color:#713044;color:#ffc1cb}.muted{color:var(--muted)}.money{font-size:30px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:8px 12px;border-radius:8px;cursor:pointer}.tabs button.active{border-color:var(--blue);color:var(--blue)}.tablewrap{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--panel2);position:sticky;top:0}td.num,th.num{text-align:right}.pill{font-size:12px;border-radius:20px;padding:3px 8px}.green{background:#123b30;color:#8df0c9}.red{background:#451e2a;color:#ffb2c0}.orange{background:#462d19;color:#ffc18b}.hidden{display:none!important}.chiplist{display:flex;flex-wrap:wrap;gap:6px;max-height:380px;overflow:auto}.chip{padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-family:ui-monospace,monospace}.note{font-size:13px;color:var(--muted)}.right{text-align:right}.receipt{background:#fff;color:#111;padding:20px;max-width:480px;margin:12px auto;border-radius:8px}.receipt h2,.receipt p{color:#111}.receipt table th{background:#eee;color:#111}.receipt td,.receipt th{border-bottom:1px solid #ddd}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--green);color:#052e22;padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:760px){main{padding:10px 12px 35px}header{padding:18px 12px 8px}.grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.money{font-size:25px}}
+@media print{body{background:#fff;color:#111}.no-print,header,main>.nav,main>section:not(#sales){display:none!important}#sales{display:none!important}#receiptPrint{display:block!important}.receipt{margin:0;max-width:none;border:0}}
+</style></head>
 <body>
-<header>
-  <div><h1 data-i="title"></h1><p data-i="sub"></p></div>
-  <select id="lang" aria-label="Language"><option value="en">English</option><option value="th">ไทย</option><option value="lo">ລາວ</option><option value="vi">Tiếng Việt</option></select>
-</header>
+<header><h1>Lucky Number Business Manager</h1><p class="sub">Number analysis · Customer orders · Receipts · Daily sales</p></header>
 <main>
-  <section class="card" aria-label="Input">
-    <label for="inp" style="font-weight:600" data-i="paste"></label>
-    <textarea id="inp" spellcheck="false" placeholder="695=229/29/26/26/5&#10;570-530=10&#10;095-50฿บน&#10;501.541.581.510.550.590"></textarea>
-    <div class="row">
-      <button class="go" id="analyze" data-i="analyze"></button>
-      <button id="clear" data-i="clear"></button>
-      <label class="btn"><span data-i="upload"></span><input id="file" type="file" accept=".txt,.csv,text/plain,text/csv" hidden></label>
-    </div>
-    <p class="note" data-i="note"></p>
-  </section>
-
-  <section aria-label="Results">
-    <div class="tabs" id="digits" aria-label="Digit length"><button data-len="1" data-i="d1"></button><button data-len="2" data-i="d2"></button><button data-len="3" data-i="d3"></button></div>
-    <div class="stats" id="stats"></div>
-    <div class="card">
-      <div class="tabs" role="tablist" id="tabs"></div>
-      <div class="bar">
-        <input type="search" id="q" data-ph="search" data-al="search">
-        <span id="count" class="note" style="margin:0"></span>
-      </div>
-      <div id="view"></div>
-      <div class="row">
-        <button class="red" id="cpMissing" data-i="cpMissing"></button>
-        <button id="cpAll" data-i="cpAll"></button>
-        <button id="dlXlsx" data-i="dlXlsx"></button>
-        <button id="dlCsv" data-i="dlCsv"></button>
-        <button id="dlTxt" data-i="dlTxt"></button>
-      </div>
-    </div>
-  </section>
-</main>
-<div id="toast" role="status"></div>
-
+<nav class="nav no-print"><button class="active" data-page="analyzer">Number Analyzer</button><button data-page="orders">Customer Order</button><button data-page="sales">Sales History</button><button data-page="demand">Number Demand</button></nav>
+<section id="analyzer" class="page">
+ <div class="panel"><h2>Missing Number Finder</h2><p class="note">Paste any messy text. Every run of digits is extracted; letters and symbols are ignored. Hyphens are separators, not ranges.</p><label for="numberInput">Paste number list</label><textarea id="numberInput" placeholder="695=229/29/26/26/5&#10;570-530=10&#10;095-50฿บน&#10;501.541.581.510.550.590"></textarea>
+ <div class="row"><button class="btn primary" id="analyzeBtn">Analyze</button><button class="btn" id="clearNumbers">Clear</button><label style="margin:0 0 0 8px;min-width:190px">Analyze digit length<select id="digitLength"><option value="1">1 digit (0–9)</option><option value="2">2 digits (00–99)</option><option value="3" selected>3 digits (000–999)</option></select></label></div></div>
+ <div class="stats" id="analyzerStats"></div>
+ <div class="panel"><div class="tabs" id="analyzerTabs"><button class="active" data-kind="missing">Missing</button><button data-kind="duplicates">Duplicates</button><button data-kind="single">Appear once</button><button data-kind="frequency">Frequency</button><button data-kind="other">Other lengths</button></div><div id="analyzerResult"></div><div class="row"><button class="btn primary" id="copyMissing">Copy missing numbers only</button><button class="btn" id="copyAnalyzerAll">Copy full frequency list</button><button class="btn" id="downloadMissing">Download missing TXT</button><button class="btn" id="downloadFrequency">Export frequency CSV</button></div></div>
+</section>
+<section id="orders" class="page hidden">
+ <div class="grid">
+  <div class="panel"><h2>Enter Customer Order</h2><div class="fields"><div><label for="customerName">Customer name</label><input id="customerName" placeholder="Customer name"></div><div><label for="orderDate">Order date</label><input id="orderDate" type="date"></div></div><label for="orderInput">Paste order lines (number:amount)</label><textarea id="orderInput" style="min-height:260px" placeholder="40:50&#10;80:100&#10;81:50&#10;41:20"></textarea><div class="fields"><div><label for="unitPrice">Value of each amount unit</label><select id="unitPrice"><option value="1000" selected>1 unit = 1,000 ₭</option><option value="100">1 unit = 100 ₭</option><option value="1">1 unit = 1 ₭</option></select></div><div><label for="currencyLabel">Currency</label><input id="currencyLabel" value="₭" readonly></div></div><p class="note">Use one order per line. Example: 40:50 means number 40 with an amount of 50 units. Duplicate number lines are combined in the summary.</p><div class="row"><button class="btn primary" id="calculateOrder">Calculate order</button><button class="btn" id="clearOrder">Clear</button></div></div>
+  <div class="panel"><h2>Order Summary</h2><div class="muted">Total customer payment</div><div class="money" id="orderTotal">0 ₭</div><div class="stats"><div class="stat"><b id="lineCount">0</b><span>Order lines</span></div><div class="stat"><b id="uniqueCount">0</b><span>Unique numbers</span></div><div class="stat"><b id="amountTotal">0</b><span>Total amount units</span></div><div class="stat"><b id="invalidCount">0</b><span>Invalid lines</span></div></div><h2 style="margin-top:18px">Combined number totals</h2><div class="tablewrap"><table><thead><tr><th>Number</th><th class="num">Total amount</th><th class="num">Payment</th></tr></thead><tbody id="orderRows"><tr><td colspan="3" class="muted">Enter an order to see the breakdown.</td></tr></tbody></table></div><div class="row"><button class="btn primary" id="saveOrder">Save customer order</button><button class="btn" id="printReceipt">Print receipt</button><button class="btn" id="copyOrderTotal">Copy total only</button></div><p class="note" id="saveMessage">Saving stores the order in this browser on this device.</p></div>
+ </div>
+ <div class="panel"><h2>Current Order Receipt Preview</h2><div id="receiptPreview" class="receipt"><h2>Customer Receipt</h2><p>Enter an order to preview the receipt.</p></div></div>
+</section>
+<section id="sales" class="page hidden">
+ <div class="panel"><div class="row" style="justify-content:space-between;margin-top:0"><div><h2>Sales History</h2><p class="note">Saved orders are stored locally in this browser.</p></div><div class="row" style="margin-top:0"><button class="btn" id="exportSales">Export sales CSV</button><button class="btn danger" id="clearSales">Clear all history</button></div></div><div class="stats"><div class="stat"><b id="salesOrders">0</b><span>Saved orders</span></div><div class="stat"><b id="salesCustomers">0</b><span>Customers</span></div><div class="stat"><b id="salesTotal">0 ₭</b><span>Total sales</span></div></div><div class="fields"><div><label for="salesDate">Filter by date</label><input type="date" id="salesDate"></div><div><label for="salesSearch">Search customer</label><input id="salesSearch" placeholder="Customer name"></div></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th class="num">Numbers</th><th class="num">Total (₭)</th><th>Action</th></tr></thead><tbody id="salesRows"><tr><td colspan="5" class="muted">No saved orders yet.</td></tr></tbody></table></div></div>
+ <div class="panel hidden" id="savedReceiptPanel"><div class="row" style="justify-content:space-between"><h2>Saved Receipt</h2><button class="btn" id="printSavedReceipt">Print receipt</button></div><div id="savedReceipt" class="receipt"></div></div>
+</section>
+<section id="demand" class="page hidden">
+ <div class="panel">
+  <h2>Number Demand Tracker</h2>
+  <p class="note">This separate report reads the same pasted text. Bet amounts are parsed separately from lottery numbers and do not change the Missing Number Finder.</p>
+  <div class="row" style="justify-content:space-between">
+   <div><span class="pill green">Linked to Number Analyzer input</span><p class="note" style="margin:8px 0 0">Edit the text in Number Analyzer and this report updates automatically. Select a digit length to filter the amount table and parsed bets.</p></div>
+   <button class="btn" id="exportDemand">Export demand CSV</button>
+  </div>
+  <div class="fields">
+   <div><label for="demandSearch">Find a number</label><input id="demandSearch" inputmode="numeric" placeholder="Example: 40"></div>
+   <div><label for="demandUnit">Value per amount unit</label><select id="demandUnit"><option value="1000" selected>1 unit = 1,000 ₭</option><option value="100">1 unit = 100 ₭</option><option value="1">1 unit = 1 ₭</option></select></div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="demandLines">0</b><span>Valid purchase lines</span></div>
+   <div class="stat"><b id="demandNumbers">0</b><span>Unique numbers bought</span></div>
+   <div class="stat"><b id="demandUnits">0</b><span>Total amount units</span></div>
+   <div class="stat"><b id="demandValue">0 ₭</b><span>Total purchase value</span></div>
+  </div>
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Number purchase ranking</h2><span class="note">Highest amount first</span></div>
+  <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Number</th><th class="num">Times bet</th><th class="num">Total bet amount</th><th class="num">Total value (₭)</th></tr></thead><tbody id="demandRows"><tr><td colspan="4" class="muted">Paste customer data into Number Analyzer to see demand.</td></tr></tbody></table></div>
+  <p class="note" id="demandNote"></p>
+  <div class="row"><button class="btn" id="exportDemandParsed">Export Parsed Bets CSV</button><button class="btn" id="exportDemandAmounts">Export Amount per Number CSV</button></div>
+  <h2 style="margin-top:18px">Parsed bets (audit)</h2><p class="note">Each row shows the source line, extracted lottery number, and amount assigned to it.</p>
+  <div class="tablewrap"><table><thead><tr><th>Source line</th><th>Number</th><th class="num">Amount</th></tr></thead><tbody id="parsedBetRows"></tbody></table></div>
+  <h2 style="margin-top:18px">Needs review</h2><p class="note">Unassigned numbers are not guessed or counted as bets.</p><div id="demandReview" class="note">No items need review.</div>
+ </div>
+</section>
+<div id="receiptPrint" class="hidden"></div>
+</main><div id="toast" class="toast"></div>
 <script>
-//CORE-START
-// Every run of ASCII digits is one number. Everything else is a separator.
-function extract(text){ return text.match(/[0-9]+/g) || []; }
-
-function analyze(text,len){
-  len = len || 3;
-  const size = Math.pow(10,len);
-  const entries = extract(text);
-  const freq = new Array(size).fill(0);
-  const other = new Map(); // numbers whose digit count differs from len
-  let inLen = 0;
-  for (const e of entries){
-    if (e.length === len){ freq[+e]++; inLen++; }
-    else other.set(e, (other.get(e) || 0) + 1);
+const $=id=>document.getElementById(id);let analysis=null,currentOrder=null,savedOrders=loadOrders(),currentReceipt=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function fmt(n){return Number(n||0).toLocaleString('en-US')}
+function download(name,content,type='text/plain'){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function copyText(s){try{await navigator.clipboard.writeText(s)}catch(e){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();document.execCommand('copy');t.remove()}toast('Copied')}
+function loadOrders(){try{return JSON.parse(localStorage.getItem('luckyBusinessOrders')||'[]')}catch(e){return []}}
+function persistOrders(){localStorage.setItem('luckyBusinessOrders',JSON.stringify(savedOrders))}
+// Number analyzer: each continuous ASCII digit sequence is an individual number.
+function runAnalysis(){const text=$('numberInput').value,len=+$('digitLength').value,size=10**len,entries=parseDemandOrders(text).bets.map(x=>x.number),freq=Array(size).fill(0),other={};let inLen=0;for(const n of entries){if(n.length===len){freq[Number(n)]++;inLen++}else other[n]=(other[n]||0)+1}const pad=n=>String(n).padStart(len,'0'),missing=[],duplicates=[],single=[];freq.forEach((c,i)=>{if(!c)missing.push(pad(i));else if(c===1)single.push(pad(i));else duplicates.push([pad(i),c])});analysis={len,size,entries,inLen,freq,missing,duplicates,single,other,pad};$('analyzerStats').innerHTML=[['Total extracted',entries.length],['Matching digit length',inLen],['Unique numbers',size-missing.length],['Duplicate numbers',duplicates.length],['Appear once',single.length],['Missing numbers',missing.length]].map((x,i)=>`<div class="stat" style="border-left-color:${i===5?'var(--red)':i===3?'var(--orange)':'var(--blue)'}"><b>${fmt(x[1])}</b><span>${x[0]}</span></div>`).join('');renderAnalysis()}
+let analyzerTab='missing';function renderAnalysis(){if(!analysis)runAnalysis();const a=analysis,el=$('analyzerResult');$('analyzerTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.kind===analyzerTab));if(analyzerTab==='missing'||analyzerTab==='single'){const arr=analyzerTab==='missing'?a.missing:a.single;el.innerHTML=arr.length?`<div class="chiplist">${arr.map(n=>`<span class="chip ${analyzerTab==='missing'?'red':'green'}">${n}</span>`).join('')}</div>`:'<p class="muted">No numbers to show.</p>'}else if(analyzerTab==='duplicates'){el.innerHTML=a.duplicates.length?`<div class="chiplist">${a.duplicates.map(([n,c])=>`<span class="chip orange">${n} × ${c}</span>`).join('')}</div>`:'<p class="muted">No duplicate numbers.</p>'}else{let rows=analyzerTab==='frequency'?a.freq.map((c,i)=>[a.pad(i),c]):Object.entries(a.other);el.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Number</th><th class="num">Count</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table></div>`}}
+$('analyzeBtn').onclick=runAnalysis;$('numberInput').addEventListener('input',()=>{clearTimeout(window.aTimer);window.aTimer=setTimeout(()=>{runAnalysis();renderDemand()},180)});$('digitLength').onchange=runAnalysis;$('clearNumbers').onclick=()=>{$('numberInput').value='';runAnalysis();renderDemand()};$('analyzerTabs').onclick=e=>{if(e.target.dataset.kind){analyzerTab=e.target.dataset.kind;renderAnalysis()}};$('copyMissing').onclick=()=>copyText(analysis.missing.join('\n'));$('copyAnalyzerAll').onclick=()=>copyText('Number,Count,Status\n'+analysis.freq.map((c,i)=>`${analysis.pad(i)},${c},${c===0?'Missing':c===1?'Single':'Duplicate'}`).join('\n'));$('downloadMissing').onclick=()=>download('missing-numbers.txt',analysis.missing.join('\n')+'\n');$('downloadFrequency').onclick=()=>download('number-frequency.csv','\ufeffNumber,Count,Status\n'+analysis.freq.map((c,i)=>`${analysis.pad(i)},${c},${c===0?'Missing':c===1?'Single':'Duplicate'}`).join('\n'),'text/csv');
+// Customer order parser: one number:amount pair per line. Keep 2- or 3-digit number length as entered.
+function calculateOrder(){const raw=$('orderInput').value,lines=raw.split(/\r?\n/).filter(x=>x.trim()),parsed=[],bad=[];lines.forEach((line,i)=>{const m=line.match(/^\s*(\d{1,3})\s*:\s*(\d+)\s*$/);if(!m){bad.push(line);return}parsed.push({number:m[1].padStart(m[1].length===1?2:m[1].length,'0'),amount:Number(m[2])})});const grouped=new Map();parsed.forEach(x=>grouped.set(x.number,(grouped.get(x.number)||0)+x.amount));const items=[...grouped].map(([number,amount])=>({number,amount})).sort((a,b)=>a.number.localeCompare(b.number,undefined,{numeric:true}));const amountTotal=parsed.reduce((s,x)=>s+x.amount,0),unit=+$('unitPrice').value,total=amountTotal*unit;currentOrder={customer:$('customerName').value.trim(),date:$('orderDate').value||new Date().toISOString().slice(0,10),unit,parsed,items,amountTotal,total,bad};$('orderTotal').textContent=fmt(total)+' ₭';$('lineCount').textContent=parsed.length;$('uniqueCount').textContent=items.length;$('amountTotal').textContent=fmt(amountTotal);$('invalidCount').textContent=bad.length;$('orderRows').innerHTML=items.length?items.map(x=>`<tr><td>${x.number}</td><td class="num">${fmt(x.amount)}</td><td class="num">${fmt(x.amount*unit)} ₭</td></tr>`).join(''):`<tr><td colspan="3" class="muted">Enter valid lines in number:amount format.</td></tr>`;renderReceipt(currentOrder,'receiptPreview');$('saveMessage').textContent=bad.length?`${bad.length} invalid line(s) ignored. Correct them before saving if needed.`:'Review the order, then save it to your sales history.';return currentOrder}
+function receiptHTML(o){return `<h2 style="text-align:center">Customer Receipt</h2><p style="text-align:center">Lucky Number Business</p><hr><p><b>Customer:</b> ${escapeHTML(o.customer||'Walk-in customer')}<br><b>Date:</b> ${escapeHTML(o.date)}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th>Number</th><th style="text-align:right">Amount</th><th style="text-align:right">Payment</th></tr></thead><tbody>${o.items.map(x=>`<tr><td>${x.number}</td><td style="text-align:right">${fmt(x.amount)}</td><td style="text-align:right">${fmt(x.amount*o.unit)} ₭</td></tr>`).join('')}</tbody></table><hr><p style="text-align:right"><b>Total: ${fmt(o.total)} ₭</b></p><p style="text-align:center">Thank you!</p>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderReceipt(o,id){$(id).innerHTML=receiptHTML(o)}
+$('calculateOrder').onclick=()=>{calculateOrder();toast('Order calculated')};$('orderInput').addEventListener('input',()=>{clearTimeout(window.oTimer);window.oTimer=setTimeout(calculateOrder,180)});$('unitPrice').onchange=calculateOrder;$('customerName').oninput=()=>{if(currentOrder){calculateOrder()}};$('orderDate').value=new Date().toISOString().slice(0,10);$('orderDate').onchange=calculateOrder;$('clearOrder').onclick=()=>{$('customerName').value='';$('orderInput').value='';calculateOrder()};$('copyOrderTotal').onclick=()=>{const o=calculateOrder();copyText(fmt(o.total)+' ₭')};$('saveOrder').onclick=()=>{const o=calculateOrder();if(!o.parsed.length){toast('Enter at least one valid order line');return}const record={...o,id:Date.now(),createdAt:new Date().toISOString()};savedOrders.unshift(record);persistOrders();renderSales();renderDemand();toast('Customer order saved')};$('printReceipt').onclick=()=>{const o=calculateOrder();if(!o.parsed.length){toast('Enter an order first');return}printReceiptHTML(o)};
+function printReceiptHTML(o){const w=window.open('','_blank','width=600,height=750');if(!w){toast('Allow pop-ups to print the receipt');return}w.document.write(`<html><head><title>Customer Receipt</title><style>body{font:14px Arial;padding:24px;color:#111}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}td:nth-child(n+2),th:nth-child(n+2){text-align:right}hr{border:0;border-top:1px solid #aaa}</style></head><body>${receiptHTML(o)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+// Sales history
+function renderSales(){const date=$('salesDate').value,search=$('salesSearch').value.toLowerCase();const list=savedOrders.filter(o=>(!date||o.date===date)&&(!search||(o.customer||'').toLowerCase().includes(search)));$('salesOrders').textContent=savedOrders.length;$('salesCustomers').textContent=new Set(savedOrders.map(o=>(o.customer||'Walk-in').toLowerCase())).size;$('salesTotal').textContent=fmt(savedOrders.reduce((s,o)=>s+o.total,0))+' ₭';$('salesRows').innerHTML=list.length?list.map(o=>`<tr><td>${escapeHTML(o.date)}</td><td>${escapeHTML(o.customer||'Walk-in customer')}</td><td class="num">${o.items.length}</td><td class="num">${fmt(o.total)} ₭</td><td><button class="btn" data-view="${o.id}">View</button> <button class="btn danger" data-delete="${o.id}">Delete</button></td></tr>`).join(''):'<tr><td colspan="5" class="muted">No matching saved orders.</td></tr>'}
+$('salesRows').onclick=e=>{const v=e.target.dataset.view,d=e.target.dataset.delete;if(v){currentReceipt=savedOrders.find(o=>o.id==v);$('savedReceiptPanel').classList.remove('hidden');renderReceipt(currentReceipt,'savedReceipt')}if(d){if(confirm('Delete this saved order?')){savedOrders=savedOrders.filter(o=>o.id!=d);persistOrders();renderSales();renderDemand();$('savedReceiptPanel').classList.add('hidden')}}};$('salesDate').onchange=renderSales;$('salesSearch').oninput=renderSales;$('printSavedReceipt').onclick=()=>{if(currentReceipt)printReceiptHTML(currentReceipt)};$('clearSales').onclick=()=>{if(confirm('Delete all saved sales history from this browser?')){savedOrders=[];persistOrders();renderSales();renderDemand();$('savedReceiptPanel').classList.add('hidden')}};$('exportSales').onclick=()=>{const rows=[['Date','Customer','Number','Amount units','Unit value (LAK)','Line payment (LAK)']];savedOrders.forEach(o=>o.items.forEach(x=>rows.push([o.date,o.customer||'Walk-in',x.number,x.amount,o.unit,x.amount*o.unit])));download('sales-history.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+// Number Demand Tracker reads the same pasted text as Number Analyzer.
+// Edit this array to add/remove explicit amount marker words.
+const AMOUNT_MARKERS = ['=', 'ຮູ'];
+function normalizeDemandDigits(value){
+ return String(value).replace(/[\u0660-\u0669\u06F0-\u06F9\u0E50-\u0E59\u0ED0-\u0ED9]/g,ch=>{
+  const cp=ch.codePointAt(0);
+  if(cp>=0x0660&&cp<=0x0669)return String(cp-0x0660);
+  if(cp>=0x06F0&&cp<=0x06F9)return String(cp-0x06F0);
+  if(cp>=0x0E50&&cp<=0x0E59)return String(cp-0x0E50);
+  if(cp>=0x0ED0&&cp<=0x0ED9)return String(cp-0x0ED0);
+  return ch;
+ });
+}
+function extractBetNumbers(text){
+ return (normalizeDemandDigits(text).match(/[0-9]+/g)||[]).map(x=>x);
+}
+function markerPattern(){return new RegExp(AMOUNT_MARKERS.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g')}
+function parseDemandOrders(text){
+ const lines=String(text).split(/\r?\n/), bets=[], pending=[], review=[];
+ const addGroup=(nums,amount,lineNo)=>{nums.forEach(number=>bets.push({sourceLine:lineNo,number,amount:Number(amount)}));};
+ for(let i=0;i<lines.length;i++){
+  const original=lines[i], line=normalizeDemandDigits(original).trim();
+  if(!line)continue;
+  // Explicit marker: amount after '=' or Lao marker applies to all pending and current-line numbers.
+  const markerRe=markerPattern(); let marker,last=null;
+  while((marker=markerRe.exec(line))!==null)last=marker;
+  if(last){
+   const tail=line.slice(last.index+last[0].length);
+   const amountMatch=tail.match(/^\s*([0-9]+)/);
+   if(!amountMatch){review.push({line:i+1,text:original,reason:'Amount marker has no amount after it.'});continue;}
+   const nums=extractBetNumbers(line.slice(0,last.index));
+   const combined=[...pending.splice(0),...nums];
+   if(combined.length)addGroup(combined,amountMatch[1],i+1);
+   else review.push({line:i+1,text:original,reason:'Amount found, but no lottery numbers were found before the marker.'});
+   continue;
   }
-  const pad = i => String(i).padStart(len, "0");
-  const missing = [], dups = [], singles = [];
-  for (let i = 0; i < size; i++){
-    if (freq[i] === 0) missing.push(pad(i));
-    else if (freq[i] === 1) singles.push(pad(i));
-    else dups.push([pad(i), freq[i]]);
+  // Rule 5: final token is a bet amount only when directly joined to the preceding token by / or -.
+  // This also handles 16/3 and 396/3 as endpoints of a multiline shared-amount block.
+  const suffix=line.match(/^(.*?)(?:\/|-)+\s*([0-9]+)\s*$/);
+  if(suffix){
+   const nums=extractBetNumbers(suffix[1]);
+   if(nums.length){const combined=[...pending.splice(0),...nums];addGroup(combined,suffix[2],i+1);continue;}
+   review.push({line:i+1,text:original,reason:'Trailing slash/hyphen amount is ambiguous because no lottery number precedes it.'});
+   continue;
   }
-  return {len, size, entries:entries.length, inLen, unique:size-missing.length, freq, missing, dups, singles, other, pad};
+  const nums=extractBetNumbers(line);
+  if(nums.length)pending.push(...nums);
+ }
+ if(pending.length)review.push({line:'—',text:pending.join(', '),reason:'These numbers never received an amount before the input ended.'});
+ return {bets,review};
 }
-//CORE-END
-
-const $ = id => document.getElementById(id);
-
-/* ---------- Languages ---------- */
-const L = {
-en:{title:"Smart Number Analyzer",sub:"Paste any messy list. Find every 1, 2 or 3-digit number that never appears.",paste:"Paste numbers or text",analyze:"Analyze",clear:"Clear",upload:"Upload TXT / CSV",note:"Results update as you type or paste. Everything runs in your browser; nothing is uploaded or stored.",d1:"1-digit (0–9)",d2:"2-digit (00–99)",d3:"3-digit (000–999)",search:"Search numbers",cpMissing:"Copy Missing Numbers",cpAll:"Copy All Results",dlXlsx:"Export Excel (.xlsx)",dlCsv:"Export CSV",dlTxt:"Download missing (.txt)",
-total:"Total entries",lenEntries:"{n}-digit entries",uniq:"Unique of {s}",dups:"Duplicates",once:"Appear once",missing:"Missing",
-tab_missing:"Missing",tab_dups:"Duplicates",tab_singles:"Single",tab_freq:"Frequency table",tab_other:"Other lengths",shown:"{n} shown",none:"Nothing to show.",noDups:"No duplicates.",
-hNum:"Number",hCount:"Count",hStatus:"Status",stMissing:"Missing",stSingle:"Single",stDuplicate:"Duplicate",notLen:"Not {n}-digit",
-cMissing:"Missing numbers copied",cAll:"All results copied",cFail:"Copy failed"},
-th:{title:"ตัววิเคราะห์เลขอัจฉริยะ",sub:"วางรายการที่ยุ่งเหยิงได้เลย แล้วค้นหาเลข 1, 2 หรือ 3 หลักที่ไม่เคยปรากฏ",paste:"วางตัวเลขหรือข้อความ",analyze:"วิเคราะห์",clear:"ล้าง",upload:"อัปโหลด TXT / CSV",note:"ผลลัพธ์อัปเดตทันทีเมื่อพิมพ์หรือวาง ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลดหรือจัดเก็บข้อมูล",d1:"1 หลัก (0–9)",d2:"2 หลัก (00–99)",d3:"3 หลัก (000–999)",search:"ค้นหาตัวเลข",cpMissing:"คัดลอกเลขที่ขาด",cpAll:"คัดลอกผลทั้งหมด",dlXlsx:"ส่งออก Excel (.xlsx)",dlCsv:"ส่งออก CSV",dlTxt:"ดาวน์โหลดเลขที่ขาด (.txt)",
-total:"รายการทั้งหมด",lenEntries:"รายการ {n} หลัก",uniq:"ไม่ซ้ำจาก {s}",dups:"เลขซ้ำ",once:"ปรากฏครั้งเดียว",missing:"เลขที่ขาด",
-tab_missing:"เลขที่ขาด",tab_dups:"เลขซ้ำ",tab_singles:"ปรากฏครั้งเดียว",tab_freq:"ตารางความถี่",tab_other:"จำนวนหลักอื่น",shown:"แสดง {n} รายการ",none:"ไม่มีข้อมูลที่จะแสดง",noDups:"ไม่มีเลขซ้ำ",
-hNum:"เลข",hCount:"จำนวน",hStatus:"สถานะ",stMissing:"ขาด",stSingle:"ครั้งเดียว",stDuplicate:"ซ้ำ",notLen:"ไม่ใช่ {n} หลัก",
-cMissing:"คัดลอกเลขที่ขาดแล้ว",cAll:"คัดลอกผลทั้งหมดแล้ว",cFail:"คัดลอกไม่สำเร็จ"},
-lo:{title:"ເຄື່ອງວິເຄາະເລກອັດສະລິຍະ",sub:"ວາງລາຍການທີ່ສັບສົນໄດ້ເລີຍ ແລ້ວຫາເລກ 1, 2 ຫຼື 3 ຫຼັກທີ່ບໍ່ເຄີຍປາກົດ",paste:"ວາງເລກ ຫຼື ຂໍ້ຄວາມ",analyze:"ວິເຄາະ",clear:"ລຶບ",upload:"ອັບໂຫຼດ TXT / CSV",note:"ຜົນລັບອັບເດດທັນທີເມື່ອພິມ ຫຼື ວາງ. ທຸກຢ່າງເຮັດວຽກໃນເບຣາເຊີຂອງທ່ານ, ບໍ່ມີການອັບໂຫຼດ ຫຼື ເກັບຂໍ້ມູນ.",d1:"1 ຫຼັກ (0–9)",d2:"2 ຫຼັກ (00–99)",d3:"3 ຫຼັກ (000–999)",search:"ຄົ້ນຫາເລກ",cpMissing:"ສຳເນົາເລກທີ່ຂາດ",cpAll:"ສຳເນົາຜົນທັງໝົດ",dlXlsx:"ສົ່ງອອກ Excel (.xlsx)",dlCsv:"ສົ່ງອອກ CSV",dlTxt:"ດາວໂຫຼດເລກທີ່ຂາດ (.txt)",
-total:"ລາຍການທັງໝົດ",lenEntries:"ລາຍການ {n} ຫຼັກ",uniq:"ບໍ່ຊ້ຳຈາກ {s}",dups:"ເລກຊ້ຳ",once:"ປາກົດຄັ້ງດຽວ",missing:"ເລກທີ່ຂາດ",
-tab_missing:"ເລກທີ່ຂາດ",tab_dups:"ເລກຊ້ຳ",tab_singles:"ປາກົດຄັ້ງດຽວ",tab_freq:"ຕາຕະລາງຄວາມຖີ່",tab_other:"ຈຳນວນຫຼັກອື່ນ",shown:"ສະແດງ {n} ລາຍການ",none:"ບໍ່ມີຂໍ້ມູນສະແດງ",noDups:"ບໍ່ມີເລກຊ້ຳ",
-hNum:"ເລກ",hCount:"ຈຳນວນ",hStatus:"ສະຖານະ",stMissing:"ຂາດ",stSingle:"ຄັ້ງດຽວ",stDuplicate:"ຊ້ຳ",notLen:"ບໍ່ແມ່ນ {n} ຫຼັກ",
-cMissing:"ສຳເນົາເລກທີ່ຂາດແລ້ວ",cAll:"ສຳເນົາຜົນທັງໝົດແລ້ວ",cFail:"ສຳເນົາບໍ່ສຳເລັດ"},
-vi:{title:"Trình phân tích số thông minh",sub:"Dán danh sách lộn xộn bất kỳ. Tìm mọi số 1, 2 hoặc 3 chữ số chưa từng xuất hiện.",paste:"Dán số hoặc văn bản",analyze:"Phân tích",clear:"Xóa",upload:"Tải lên TXT / CSV",note:"Kết quả cập nhật khi bạn gõ hoặc dán. Mọi thứ chạy trong trình duyệt của bạn; không có gì được tải lên hay lưu trữ.",d1:"1 chữ số (0–9)",d2:"2 chữ số (00–99)",d3:"3 chữ số (000–999)",search:"Tìm số",cpMissing:"Sao chép số còn thiếu",cpAll:"Sao chép tất cả kết quả",dlXlsx:"Xuất Excel (.xlsx)",dlCsv:"Xuất CSV",dlTxt:"Tải số còn thiếu (.txt)",
-total:"Tổng số mục",lenEntries:"Số mục {n} chữ số",uniq:"Duy nhất / {s}",dups:"Trùng lặp",once:"Xuất hiện 1 lần",missing:"Còn thiếu",
-tab_missing:"Còn thiếu",tab_dups:"Trùng lặp",tab_singles:"Xuất hiện 1 lần",tab_freq:"Bảng tần suất",tab_other:"Độ dài khác",shown:"Hiển thị {n}",none:"Không có gì để hiển thị.",noDups:"Không có số trùng.",
-hNum:"Số",hCount:"Số lần",hStatus:"Trạng thái",stMissing:"Thiếu",stSingle:"Một lần",stDuplicate:"Trùng",notLen:"Không phải {n} chữ số",
-cMissing:"Đã sao chép số còn thiếu",cAll:"Đã sao chép tất cả kết quả",cFail:"Sao chép thất bại"}
-};
-let lang = "en";
-try{ lang = localStorage.getItem("lang") || ""; }catch(e){}
-if (!L[lang]){ const n=(navigator.language||"en").slice(0,2); lang = L[n] ? n : "en"; }
-const t = (k,v) => { let x = (L[lang][k] ?? L.en[k] ?? k); if (v) for (const a in v) x = x.replace("{"+a+"}", v[a]); return x; };
-function applyLang(){
-  document.documentElement.lang = lang;
-  document.title = t("title");
-  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
-  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
-  document.querySelectorAll("[data-al]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.al)));
-  $("lang").value = lang;
+let demandSort={key:'amount',dir:-1};
+function getNumberDemand(){
+ const parsed=parseDemandOrders($('numberInput').value),len=+$('digitLength').value,search=$('demandSearch').value.trim();
+ const map=new Map();let totalUnits=0;
+ for(const bet of parsed.bets){totalUnits+=bet.amount;if(bet.number.length!==len)continue;let item=map.get(bet.number);if(!item){item={number:bet.number,entries:0,amount:0};map.set(bet.number,item)}item.entries++;item.amount+=bet.amount;}
+ const unit=+$('demandUnit').value||1000;
+ let demand=[...map.values()].map(x=>({...x,value:x.amount*unit}));
+ if(search)demand=demand.filter(x=>x.number.includes(search));
+ demand.sort((a,b)=>demandSort.key==='number'?a.number.localeCompare(b.number,undefined,{numeric:true})*demandSort.dir:(a[demandSort.key]-b[demandSort.key])*demandSort.dir||a.number.localeCompare(b.number,undefined,{numeric:true}));
+ return {demand,parsed,valid:parsed.bets.length,review:parsed.review,totalUnits,unit,len};
 }
-const TABS = ["missing","dups","singles","freq","other"];
-let LEN = 3, R = analyze("",3), tab = "missing", sortKey = "n", sortDir = 1, timer;
-
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1600);}
-function copy(text,msg){
-  const done=()=>toast(msg);
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done,()=>fallback());
-  else fallback();
-  function fallback(){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();try{document.execCommand("copy");done();}catch(e){toast(t("cFail"));}a.remove();}
+function renderDemand(){
+ const r=getNumberDemand(), all=r.parsed.bets;
+ $('demandLines').textContent=r.valid;$('demandNumbers').textContent=new Set(all.filter(x=>x.number.length===r.len).map(x=>x.number)).size;
+ $('demandUnits').textContent=fmt(r.totalUnits);$('demandValue').textContent=fmt(r.totalUnits*r.unit)+' ₭';
+ $('demandRows').innerHTML=r.demand.length?r.demand.map(x=>`<tr><td><b>${escapeHTML(x.number)}</b></td><td class="num">${fmt(x.entries)}</td><td class="num">${fmt(x.amount)}</td><td class="num">${fmt(x.value)} ₭</td></tr>`).join(''):'<tr><td colspan="4" class="muted">No bets found for this digit length.</td></tr>';
+ $('parsedBetRows').innerHTML=all.length?all.filter(x=>x.number.length===r.len).map(x=>`<tr><td>${x.sourceLine}</td><td>${escapeHTML(x.number)}</td><td class="num">${fmt(x.amount)}</td></tr>`).join(''):'<tr><td colspan="3" class="muted">No parsed bets for this digit length.</td></tr>';
+ $('demandReview').innerHTML=r.review.length?r.review.map(x=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Line ${x.line}:</b> ${escapeHTML(x.text)}<br>${escapeHTML(x.reason)}</div>`).join(''):'<span class="pill green">No items need review</span>';
+ $('demandNote').textContent=`Selected view: ${r.len}-digit numbers. Total money across all parsed bets: ${fmt(r.totalUnits*r.unit)} ₭. Amounts are excluded from Number Analyzer's lottery-number counts only if the analyzer is changed separately; this demand parser does not alter analyzer results. Explicit amount markers: ${AMOUNT_MARKERS.join(', ')}.`;
+ return r;
 }
-function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-
-function run(){
-  R = analyze($("inp").value, LEN);
-  document.querySelectorAll("#digits button").forEach(b=>b.setAttribute("aria-selected", +b.dataset.len===LEN));
-  $("stats").innerHTML = [
-    ["s-g",R.entries,t("total")],
-    ["s-b",R.inLen,t("lenEntries",{n:LEN})],
-    ["s-g",R.unique,t("uniq",{s:R.size.toLocaleString()})],
-    ["s-o",R.dups.length,t("dups")],
-    ["s-b",R.singles.length,t("once")],
-    ["s-r",R.missing.length,t("missing")]
-  ].map(s=>`<div class="stat ${s[0]}"><b>${s[1].toLocaleString()}</b><span>${s[2]}</span></div>`).join("");
-  render();
-}
-
-function status(c){return c===0?['Missing','t-r']:c===1?['Single','t-g']:['Duplicate','t-o'];}
-
-function render(){
-  $("tabs").innerHTML = TABS.map(k=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}">${t("tab_"+k)}</button>`).join("");
-  const q = $("q").value.trim();
-  const f = s => !q || s.includes(q);
-  let html = "", n = 0;
-  if (tab==="missing"||tab==="singles"){
-    const list = (tab==="missing"?R.missing:R.singles).filter(f); n = list.length;
-    const cls = tab==="missing"?"c-r":"c-g";
-    html = n ? `<div class="chips">${list.map(x=>`<span class="chip ${cls}">${x}</span>`).join("")}</div>` : `<div class="empty">${t("none")}</div>`;
-  } else if (tab==="dups"){
-    const list = R.dups.filter(d=>f(d[0])); n = list.length;
-    html = n ? `<div class="chips">${list.map(d=>`<span class="chip c-o" title="${d[1]} times">${d[0]}×${d[1]}</span>`).join("")}</div>` : `<div class="empty">${t("noDups")}</div>`;
-  } else {
-    let rows;
-    if (tab==="freq") rows = R.freq.map((c,i)=>[R.pad(i),c]); else rows = [...R.other.entries()];
-    rows = rows.filter(r=>f(r[0]));
-    rows.sort((a,b)=> sortKey==="n" ? a[0].localeCompare(b[0],"en",{numeric:true})*sortDir : (a[1]-b[1])*sortDir || a[0].localeCompare(b[0]));
-    n = rows.length;
-    html = n ? `<div class="tw"><table><thead><tr><th data-s="n">${t("hNum")}</th><th data-s="c" class="n">${t("hCount")}</th><th>${t("hStatus")}</th></tr></thead><tbody>${rows.map(r=>{const s=tab==="freq"?status(r[1]):["","t-b"];const lab=tab==="freq"?t("st"+s[0]):t("notLen",{n:LEN});return `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td><span class="tag ${s[1]}">${lab}</span></td></tr>`}).join("")}</tbody></table></div>` : `<div class="empty">${t("none")}</div>`;
-  }
-  $("view").innerHTML = html;
-  $("count").textContent = t("shown",{n:n.toLocaleString()});
-}
-
-const missingText = () => R.missing.join("\n");
-function allText(){
-  const L = ["SUMMARY",
-    "Total entries: "+R.entries, LEN+"-digit entries: "+R.inLen, "Unique "+LEN+"-digit numbers: "+R.unique,
-    "Duplicates: "+R.dups.length, "Appear once: "+R.singles.length, "Missing: "+R.missing.length,
-    "", "MISSING NUMBERS", missingText(),
-    "", "DUPLICATE NUMBERS (number, count)", ...R.dups.map(d=>d[0]+"\t"+d[1]),
-    "", "SINGLE OCCURRENCE", R.singles.join("\n")];
-  return L.join("\n");
-}
-function csvText(){
-  return "Number,Count,Status\n"+R.freq.map((c,i)=>R.pad(i)+","+c+","+status(c)[0]).join("\n");
-}
-
-/* ---------- Minimal .xlsx writer (ZIP, stored, no libraries) ---------- */
-const CRC = (()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
-const crc32 = b => {let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;};
-function zip(files){
-  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
-  const u16 = v => [v&255,v>>8&255], u32 = v => [v&255,v>>8&255,v>>16&255,v>>>24&255];
-  for (const [name,str] of files){
-    const nb = enc.encode(name), d = enc.encode(str), c = crc32(d);
-    const lh = new Uint8Array([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),0,0]);
-    parts.push(lh,nb,d);
-    central.push(new Uint8Array([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off)]),nb);
-    off += lh.length + nb.length + d.length;
-  }
-  const csize = central.reduce((a,b)=>a+b.length,0);
-  const end = new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(csize),...u32(off),0,0]);
-  return new Blob([...parts,...central,end],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-}
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-function sheetXml(rows){
-  const col = i => String.fromCharCode(65+i);
-  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="3" width="22" customWidth="1"/></cols><sheetData>'+
-    rows.map((r,y)=>`<row r="${y+1}">`+r.map((v,x)=>typeof v==="number"?`<c r="${col(x)}${y+1}"><v>${v}</v></c>`:`<c r="${col(x)}${y+1}" t="inlineStr"><is><t>${esc(v)}</t></is></c>`).join("")+"</row>").join("")+"</sheetData></worksheet>";
-}
-function xlsx(){
-  const sheets = [
-    ["Summary",[["Metric","Value"],["Total extracted entries",R.entries],[LEN+"-digit entries",R.inLen],["Unique "+LEN+"-digit numbers",R.unique],["Duplicate numbers",R.dups.length],["Numbers appearing once",R.singles.length],["Missing numbers",R.missing.length],[],["Missing by length (all)"],...[1,2,3].map(l=>{const x=analyze($("inp").value,l);return [l+"-digit: entries / missing",x.inLen+" / "+x.missing.length];})]],
-    ["Missing Numbers",[["Number"],...R.missing.map(x=>[x])]],
-    ["Duplicate Numbers",[["Number","Count"],...R.dups]],
-    ["All Number Frequencies",[["Number","Count","Status"],...R.freq.map((c,i)=>[R.pad(i),c,status(c)[0]])]]
-  ];
-  const ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-  const files = [
-    ["[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")+"</Types>"],
-    ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-    ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8"?><workbook ${ns} xmlns:r="${rel}"><sheets>`+sheets.map((s,i)=>`<sheet name="${s[0]}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")+"</sheets></workbook>"],
-    ["xl/_rels/workbook.xml.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${rel}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")+"</Relationships>"],
-    ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s[1])])
-  ];
-  return zip(files);
-}
-
-/* ---------- Events ---------- */
-$("inp").addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(run,250);});
-$("analyze").onclick = run;
-$("clear").onclick = ()=>{$("inp").value="";$("q").value="";run();};
-$("q").addEventListener("input",render);
-$("lang").onchange = e=>{lang=e.target.value;try{localStorage.setItem("lang",lang);}catch(x){}applyLang();run();};
-$("digits").onclick = e=>{const l=+e.target.dataset.len;if(l){LEN=l;run();}};
-$("tabs").onclick = e=>{const k=e.target.dataset.k;if(k){tab=k;render();}};
-$("view").onclick = e=>{const th=e.target.closest("th[data-s]");if(th){const k=th.dataset.s;sortDir=k===sortKey?-sortDir:1;sortKey=k;render();}};
-$("cpMissing").onclick = ()=>copy(missingText(),t("cMissing"));
-$("cpAll").onclick = ()=>copy(allText(),t("cAll"));
-$("dlXlsx").onclick = ()=>download("number-analysis-"+LEN+"digit.xlsx",xlsx());
-$("dlCsv").onclick = ()=>download("number-analysis-"+LEN+"digit.csv",new Blob(["\ufeff"+csvText()],{type:"text/csv"}));
-$("dlTxt").onclick = ()=>download("missing-numbers-"+LEN+"digit.txt",new Blob([missingText()+"\n"],{type:"text/plain"}));
-$("file").onchange = e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("inp").value=r.result;run();};r.readAsText(f);e.target.value="";};
-applyLang();
-run();
-</script>
-</body>
-</html>
+$('demandSearch').oninput=renderDemand;$('demandUnit').onchange=renderDemand;
+$('demandRows').closest('table').querySelector('thead').onclick=e=>{const cell=e.target.closest('th');if(!cell)return;const idx=[...cell.parentNode.children].indexOf(cell),keys=['number','entries','amount','value'],key=keys[idx];if(!key)return;demandSort={key,dir:demandSort.key===key?-demandSort.dir:(key==='number'?1:-1)};renderDemand()};
+function csvDownload(name,rows){download(name,'\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+$('exportDemand').onclick=()=>{const r=renderDemand();csvDownload('number-demand.csv',[['Number','Times bet','Total bet amount','Total value (LAK)'],...r.demand.map(x=>[x.number,x.entries,x.amount,x.value])])};
+$('exportDemandParsed').onclick=()=>{const r=renderDemand();csvDownload('parsed-bets.csv',[['Source line','Number','Amount'],...r.parsed.bets.filter(x=>x.number.length===r.len).map(x=>[x.sourceLine,x.number,x.amount])])};
+$('exportDemandAmounts').onclick=()=>{$('exportDemand').click()};
+// Main navigation
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='sales')renderSales();if(id==='demand')renderDemand()}
+document.querySelector('.nav').onclick=e=>{const id=e.target.dataset.page;if(id)showPage(id)};
+runAnalysis();calculateOrder();renderSales();renderDemand();
+</script></body></html>
